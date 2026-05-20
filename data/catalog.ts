@@ -1,11 +1,12 @@
 import type {
   Category,
   CategoryId,
+  DreamItem,
   Locale,
   LocalizedCategory,
   LocalizedDreamItem,
-  DreamItem,
 } from "@/types";
+import { relatedBySlug } from "./item-detail";
 
 const images = {
   chambord: "/images/optimized/chambord.png",
@@ -139,7 +140,7 @@ export const dreamItems: DreamItem[] = [
       es: "aviación privada",
     },
     shortDescription: {
-      en: "The executive jet that turns 18 hours of flight into 18 hours of good living.",
+      en: "The executive jet that turns 18 hours of flight into 18 hours of good life.",
       "pt-br": "O jato executivo que transforma 18 horas de voo em 18 horas de vida boa.",
       es: "El jet ejecutivo que convierte 18 horas de vuelo en 18 horas de buena vida.",
     },
@@ -150,8 +151,8 @@ export const dreamItems: DreamItem[] = [
     },
     stats: [
       {
-        label: { en: "maximum speed", "pt-br": "velocidade máxima", es: "velocidad máxima" },
-        value: "0.925 Mach",
+        label: { en: "max speed", "pt-br": "velocidade máxima", es: "velocidad máxima" },
+        value: "0,925 Mach",
       },
       {
         label: { en: "range", "pt-br": "alcance", es: "alcance" },
@@ -159,11 +160,11 @@ export const dreamItems: DreamItem[] = [
       },
       {
         label: { en: "capacity", "pt-br": "capacidade", es: "capacidad" },
-        value: "19",
+        value: "up to 19 passengers",
       },
       {
-        label: { en: "estimated fleet", "pt-br": "frota estimada", es: "flota estimada" },
-        value: "52 jets",
+        label: { en: "year", "pt-br": "ano", es: "año" },
+        value: "2024",
       },
     ],
     trivia: [
@@ -310,7 +311,7 @@ export const dreamItems: DreamItem[] = [
       es: "Ilustración de castillo francés con techos verdes y jardines formales",
     },
     name: {
-      en: "Château de Chambord",
+      en: "Chambord Castle",
       "pt-br": "Castelo de Chambord",
       es: "Castillo de Chambord",
     },
@@ -367,7 +368,7 @@ export const dreamItems: DreamItem[] = [
       es: "Ilustración de pintura renacentista enmarcada en una galería cálida",
     },
     name: {
-      en: "Da Vinci Masterpieces",
+      en: "All works by Leonardo da Vinci",
       "pt-br": "Obras de Da Vinci",
       es: "Obras de Da Vinci",
     },
@@ -424,7 +425,7 @@ export const dreamItems: DreamItem[] = [
       es: "Ilustración de superauto blanco en una escena editorial refinada",
     },
     name: {
-      en: "A 100 Ferrari Collection",
+      en: "100 Ferrari Collection",
       "pt-br": "Coleção de 100 Ferraris",
       es: "Colección de 100 Ferraris",
     },
@@ -538,7 +539,7 @@ export const dreamItems: DreamItem[] = [
       es: "Ilustración de una porción de pizza con fondo editorial limpio",
     },
     name: {
-      en: "One Billion Pizzas",
+      en: "1 billion pizzas",
       "pt-br": "Um Bilhão de Pizzas",
       es: "Mil Millones de Pizzas",
     },
@@ -653,11 +654,20 @@ export function getLocalizedItem(slug: string, locale: Locale) {
 }
 
 export function getRelatedItems(slug: string, locale: Locale) {
+  const explicitRelated = relatedBySlug[slug];
+
+  if (explicitRelated) {
+    return explicitRelated
+      .map((relatedSlug) => dreamItems.find((item) => item.slug === relatedSlug))
+      .filter((item): item is DreamItem => Boolean(item))
+      .map((item) => localizeItem(item, locale));
+  }
+
   const current = dreamItems.find((item) => item.slug === slug);
   const sameCategory = current
     ? dreamItems.filter((item) => item.category === current.category && item.slug !== slug)
     : [];
   const fallback = dreamItems.filter((item) => item.slug !== slug && item.category !== current?.category);
 
-  return [...sameCategory, ...fallback].slice(0, 4).map((item) => localizeItem(item, locale));
+  return [...sameCategory, ...fallback].slice(0, 5).map((item) => localizeItem(item, locale));
 }

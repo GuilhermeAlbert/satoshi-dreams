@@ -6,7 +6,7 @@ import { isLocale } from "@/lib/utils";
 import type { Locale } from "@/types";
 import type { LanguageContextValue, LanguageProviderProps } from "./types";
 
-const storageKey = "satoshi-dreams.locale";
+const storageKey = "satoshi-dreams.locale.v2";
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 

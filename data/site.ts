@@ -42,7 +42,7 @@ export const siteCopy = {
       suggestCollection: "suggest a collection",
     },
     common: {
-      estimatedPrice: "estimated price",
+      estimatedPrice: "price (estimated)",
       approximately: "approximately",
       localCollection: "local collection",
       searchPlaceholder: "Search jets, islands, art, rockets...",
@@ -54,25 +54,24 @@ export const siteCopy = {
       items: "items",
     },
     home: {
-      eyebrow: "1,000,000 BTC. Infinite possibilities.",
-      title: "What could Satoshi buy today?",
-      subtitle: "Explore what 1 million BTC could buy.",
+      eyebrow: "1,000,000 BTC. Endless possibilities.",
+      title: "What if Satoshi woke up today?",
+      subtitle: "Explore what 1 million bitcoins could buy.",
       signature: "Imagination. Bitcoin. Infinite possibilities.",
       metrics: [
         ["1,000,000 BTC", "Infinite possibilities"],
         ["Anything", "from anywhere"],
         ["Save, collect", "and dream"],
       ],
-      featureTitle: "What 1,000,000 BTC could buy",
-      featureText:
-        "Explore some of the most absurd dreams that could fit inside Satoshi's wallet.",
+      featureTitle: "Organized dreams",
+      featureText: "Thematic explorations to help you get lost in possibilities.",
       categoriesTitle: "Explore by category",
-      highlightsTitle: "Possibilities in focus",
-      scaleTitle: "To put it in perspective...",
+      highlightsTitle: "Curated collections",
+      scaleTitle: "To get an idea...",
       scaleText:
-        "The numbers are approximate, playful and narrative. The point is not valuation. The point is scale.",
+        "With 1 million BTC, Satoshi could buy all of this — and still have more.",
       communityTitle: "What the community is exploring",
-      closingTitle: "The possibilities are infinite. So is imagination.",
+      closingTitle: "The possibilities are infinite. So is your imagination.",
     },
     collections: {
       eyebrow: "collections",
@@ -83,20 +82,19 @@ export const siteCopy = {
       browserTitle: "All available dreams",
     },
     item: {
-      statsTitle: "statistics",
+      statsTitle: "key statistics",
       triviaTitle: "small absurdities",
-      relatedTitle: "More things Satoshi could consider",
+      relatedTitle: "What else can you get with 1,000,000 BTC?",
       shareText: "See this Satoshi Dreams item",
     },
     about: {
       eyebrow: "about satoshi",
-      title: "A dream. A protocol. A future.",
+      title: "Who is Satoshi? Maybe no one knows.",
       intro:
-        "Satoshi Dreams uses the legend of Bitcoin's creator as a cultural lens, not as financial advice.",
+        "In 2008, Satoshi Nakamoto published a whitepaper that changed the world. Then, he disappeared.",
       paragraphs: [
-        "In 2008, Satoshi Nakamoto published a whitepaper that changed how people think about money, scarcity and trust. Then Satoshi disappeared.",
-        "The untouched coins became part of internet mythology. This project asks a deliberately unserious question: if those coins moved today, what could the world imagine?",
-        "Every number is approximate. Every comparison is satirical. The real subject is the scale of an idea.",
+        "But if he came back today? What would he buy? What would he build? What would he change?",
+        "Satoshi Dreams is an exercise of imagination. No financial data is real. Everything is entertainment. The only certainty is the power of an idea.",
       ],
       whitepaper: "Read the Bitcoin whitepaper",
       metrics: [
@@ -170,7 +168,7 @@ export const siteCopy = {
       ],
       featureTitle: "O que 1.000.000 BTC pode comprar",
       featureText:
-        "Explore alguns dos sonhos mais absurdos que caberiam na carteira de Satoshi.",
+        "Explorações temáticas para você se perder nas possibilidades.",
       categoriesTitle: "Explore por categoria",
       highlightsTitle: "Possibilidades em destaque",
       scaleTitle: "Para ter uma ideia...",

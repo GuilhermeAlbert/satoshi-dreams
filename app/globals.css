@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f0e6;
+  --background: #faf6ef;
   --foreground: #0d1c2f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-cream: #f7f0e6;
-  --color-cream-deep: #efe3d0;
-  --color-surface: #fffaf2;
+  --color-cream: #faf6ef;
+  --color-cream-deep: #f0e5d5;
+  --color-surface: #fffdfa;
   --color-ink: #0d1c2f;
   --color-ink-soft: #19304b;
   --color-muted: #5d6879;
@@ -35,15 +35,19 @@ html {
   color: var(--foreground);
   font-family: var(--font-sans);
   min-width: 320px;
+  overflow-x: hidden;
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 72% 8%, rgba(239, 227, 208, 0.58), transparent 34%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 button,
@@ -52,7 +56,6 @@ a {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
 }
 
