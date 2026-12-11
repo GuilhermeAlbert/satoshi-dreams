@@ -22,7 +22,7 @@ async function prepareArtwork() {
     .map((name) => name.slice(0, -4));
   const names = ["chambord", "da-vinci", "ferrari", "gulfstream", "hero", "monaco", "necker", "pizza", "satoshi-about", ...illustrations];
   for (const name of names) {
-    await sharp(new URL(`${name}.png`, source).pathname).resize({ width: name === "hero" ? 1600 : 1200, withoutEnlargement: true }).webp({ quality: 82 }).toFile(new URL(`${name}.webp`, destination).pathname);
+    await sharp(new URL(`${name}.png`, source).pathname).resize({ width: name === "hero" || name === "art-satoshi-about" ? 2000 : 1200, withoutEnlargement: true }).webp({ quality: name === "art-satoshi-about" ? 90 : 82 }).toFile(new URL(`${name}.webp`, destination).pathname);
   }
   for (const name of [...names, "cover"]) {
     await sharp(new URL(`${name}.png`, source).pathname).resize(1200, 630, { fit: "contain", background: "#faf6ef" }).png({ compressionLevel: 9 }).toFile(new URL(`${name}.png`, social).pathname);

@@ -10,16 +10,17 @@ An open source, illustrated shopping list of jets, islands, art and improbable p
 
 ## Features
 
-- Fifteen illustrated dreams, from a coffee to a country, with detail and share pages.
+- Fifty illustrated dreams, from a coffee to a country and a million Musk podcast T-shirts, with detail and share pages.
 - English, Brazilian Portuguese and Spanish, with browser language detection and a saved language choice.
 - Current BTC/USD quote with a dated offline fallback; each shopping attempt keeps a fixed quote until explicitly updated.
 - Search, categories, price sorting and filters for purchases that fit the remaining balance.
 - A floating shopping bag with quantities, integer-satoshi budget calculations, removal/undo, reset confirmation and progress milestones.
-- Attempts saved in the browser, shareable with quantities and quote, plus downloadable result cards.
+- Attempts saved in the browser, shareable with quantities and quote, plus illustrated cards showing the complete collection.
 - A hooded-face logo and favicon, self-hosted Fraunces and Manrope fonts.
 - Copy, native sharing, X and WhatsApp actions.
 - Static pages, localized metadata, social previews, sitemap and a 404 page.
-- Responsive layouts, keyboard navigation and reduced-motion support.
+- Light, dark and system themes; custom language menus, keyboard navigation and reduced-motion support.
+- The story behind the million-BTC premise, with original sources and hypothetical key-recovery and Satoshi-return scenarios.
 
 ## Run locally
 
