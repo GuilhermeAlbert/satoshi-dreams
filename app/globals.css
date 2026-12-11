@@ -1,27 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf6ef;
-  --foreground: #0d1c2f;
+  color-scheme: light;
+  --background: light-dark(#faf6ef, #191d1b);
+  --foreground: light-dark(#0d1c2f, #eee9df);
+  --surface: light-dark(#fffdfa, #222824);
+  --cream-deep: light-dark(#f0e5d5, #2b332c);
+  --muted: light-dark(#5d6879, #b3bcb1);
+  --line: light-dark(rgb(13 28 47 / 13%), rgb(226 232 219 / 15%));
+  --gold: light-dark(#966018, #d8ba81);
+  --forest: light-dark(#284c3b, #b2cbb0);
+  --gold-soft: light-dark(#f2dfbc, #3e3729);
+  --sage: light-dark(#dfe7dc, #354236);
+  --action-ink: light-dark(#0d1c2f, #344239);
+  --action-ink-hover: light-dark(#19304b, #405547);
+  --action-forest: light-dark(#284c3b, #36543f);
+  --body-glow: light-dark(rgb(239 227 208 / 58%), rgb(85 106 75 / 10%));
+  --image-surface: light-dark(#eee9de, #2b332c);
+  --artwork-blend: multiply;
+  --artwork-filter: saturate(0.98) contrast(1.02);
+  --card-shadow: light-dark(rgb(13 28 47 / 7%), rgb(0 0 0 / 12%));
+  --card-hover-shadow: light-dark(rgb(13 28 47 / 11%), rgb(0 0 0 / 20%));
+  --button-shadow: light-dark(rgb(13 28 47 / 18%), rgb(0 0 0 / 20%));
+  --popover-shadow: light-dark(rgb(13 28 47 / 13%), rgb(0 0 0 / 32%));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --artwork-blend: normal;
+  --artwork-filter: saturate(0.92) drop-shadow(0 10px 24px rgb(0 0 0 / 12%));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --artwork-blend: normal;
+    --artwork-filter: saturate(0.92) drop-shadow(0 10px 24px rgb(0 0 0 / 12%));
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* Cream remains light for text on filled buttons. Canvas backgrounds use
+     --background separately, because these legacy utilities serve both roles. */
   --color-cream: #faf6ef;
-  --color-cream-deep: #f0e5d5;
-  --color-surface: #fffdfa;
-  --color-ink: #0d1c2f;
-  --color-ink-soft: #19304b;
-  --color-muted: #5d6879;
-  --color-line: rgba(13, 28, 47, 0.13);
-  --color-gold: #966018;
-  --color-forest: #284c3b;
-  --color-gold-soft: #f2dfbc;
-  --color-sage: #dfe7dc;
-  --shadow-card: 0 16px 45px rgba(13, 28, 47, 0.07);
-  --shadow-card-hover: 0 24px 70px rgba(13, 28, 47, 0.11);
-  --shadow-button: 0 16px 34px rgba(13, 28, 47, 0.18);
+  --color-cream-deep: var(--cream-deep);
+  --color-surface: var(--surface);
+  --color-ink: var(--foreground);
+  --color-ink-soft: var(--action-ink-hover);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-forest: var(--forest);
+  --color-gold-soft: var(--gold-soft);
+  --color-sage: var(--sage);
+  --shadow-card: 0 16px 45px var(--card-shadow);
+  --shadow-card-hover: 0 24px 70px var(--card-hover-shadow);
+  --shadow-button: 0 16px 34px var(--button-shadow);
   --font-sans:
     var(--font-body), ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -47,7 +83,7 @@ body {
   background:
     radial-gradient(
       circle at 72% 8%,
-      rgba(239, 227, 208, 0.58),
+      var(--body-glow),
       transparent 34%
     ),
     var(--background);
@@ -71,12 +107,141 @@ img {
 }
 
 ::selection {
-  background: rgba(199, 125, 18, 0.22);
+  background: color-mix(in srgb, var(--gold) 28%, transparent);
 }
 
 .artwork-image {
-  filter: saturate(0.98) contrast(1.02);
-  mix-blend-mode: multiply;
+  filter: var(--artwork-filter);
+  mix-blend-mode: var(--artwork-blend);
+}
+
+.bg-cream {
+  background-color: var(--background);
+}
+
+.bg-ink {
+  background-color: var(--action-ink);
+}
+
+.bg-forest {
+  background-color: var(--action-forest);
+}
+
+.dream-card > a:first-child {
+  background-color: var(--image-surface);
+}
+
+[class~="bg-[#f1e8db]"] {
+  background-color: var(--cream-deep);
+}
+
+@media (hover: hover) {
+  .hover\:bg-ink:hover {
+    background-color: var(--action-ink);
+  }
+
+  .hover\:bg-ink-soft:hover {
+    background-color: var(--action-ink-hover);
+  }
+
+  .hover\:bg-white:hover {
+    background-color: color-mix(in srgb, var(--surface) 88%, var(--foreground));
+  }
+}
+
+.disabled\:bg-ink\/10:disabled {
+  background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.header-control {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--foreground);
+  transition: background-color 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.header-control:hover,
+.header-control[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--forest) 45%, var(--line));
+  background: color-mix(in srgb, var(--sage) 35%, var(--surface));
+}
+
+.language-control {
+  min-width: 64px;
+}
+
+.header-cart-indicator {
+  background: var(--forest);
+  border-color: var(--surface);
+}
+
+.preference-popover {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 248px;
+  max-width: calc(100vw - 40px);
+  padding: 10px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 16px 46px var(--popover-shadow);
+  animation: preference-in 0.16s ease-out both;
+}
+
+.preference-option {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.preference-option[aria-selected="true"] {
+  font-weight: 800;
+}
+
+.preference-option.is-active {
+  border-color: color-mix(in srgb, var(--forest) 28%, transparent);
+  background: color-mix(in srgb, var(--sage) 50%, var(--surface));
+}
+
+@keyframes preference-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  .site-brand > span {
+    gap: 8px;
+  }
+
+  .site-brand :is(svg, img) {
+    width: 32px;
+    height: 40px;
+  }
+
+  .site-brand .font-serif {
+    font-size: 20px;
+  }
+
+  .theme-menu .preference-popover {
+    right: -116px;
+  }
 }
 
 .hero-mask {
@@ -122,7 +287,7 @@ h3 {
   text-wrap: balance;
 }
 :focus-visible {
-  outline: 3px solid #966018;
+  outline: 3px solid var(--gold);
   outline-offset: 4px;
 }
 button,
@@ -204,10 +369,10 @@ button {
   width: min(560px, calc(100vw - 32px));
   margin: auto;
   border-radius: 24px;
-  box-shadow: 0 32px 100px #0d1c2f30;
+  box-shadow: 0 32px 100px var(--popover-shadow);
 }
 .app-dialog::backdrop {
-  background: #0d1c2f70;
+  background: light-dark(rgb(13 28 47 / 44%), rgb(0 0 0 / 64%));
   backdrop-filter: blur(5px);
 }
 .app-dialog[open] {
