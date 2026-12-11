@@ -18,7 +18,7 @@ export function HomePage() {
     <section className="py-10"><Container size="wide">
       <h2 className="text-sm font-bold uppercase text-ink">{copy.home.categoriesTitle}</h2>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{categories.map(category => <Link className="rounded-xl border border-line bg-surface p-5 transition hover:-translate-y-1 hover:border-gold" key={category.id} href={`/collections?category=${category.id}`}>
-        <span className="block font-serif text-xl">{category.title}</span><span className="mt-2 block text-sm text-muted">{category.itemCount} {experienceCopy[locale].count}</span>
+        <span className="block font-serif text-xl">{category.title}</span><span className="mt-2 block text-sm text-muted">{category.itemCount} {category.itemCount === 1 ? experienceCopy[locale].count.slice(0, -1) : experienceCopy[locale].count}</span>
       </Link>)}</div>
     </Container></section>
     <section className="py-10"><Container size="wide">
