@@ -1,66 +1,230 @@
 "use client";
 
-import { LocalizedLink as Link } from "@/ui/components/localized-link";
-import { experienceCopy } from "@/data/experience";
+import Image from "next/image";
+import { useLanguage } from "@/app/_components/language-provider";
+import { aboutImage } from "@/data/catalog";
+import { challengeCopy } from "@/data/challenge-copy";
 import { ButtonLink } from "@/ui/components/button";
 import { Container } from "@/ui/components/container";
 import { Icon } from "@/ui/components/icon";
-import { useLanguage } from "@/app/_components/language-provider";
-import { challengeCopy } from "@/data/challenge-copy";
-import { priceCopy } from "@/data/price-copy";
+import { storyCopy, storySources, type StorySourceId } from "./story-copy";
+import styles from "./story.module.css";
 
-export function HowItWorksPage() {
-  const { copy, locale } = useLanguage();
-  const text = experienceCopy[locale];
-  const challenge = challengeCopy[locale];
+function SourceNote({ source, label }: { source: StorySourceId; label: string }) {
+  const index = storySources.findIndex((entry) => entry.id === source) + 1;
 
   return (
-    <main id="main-content">
-      <section className="border-b border-line py-16 lg:py-24">
-        <Container className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
-          <div>
-            <p className="text-xs font-bold uppercase text-gold">{copy.how.eyebrow}</p>
-            <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-tight text-ink sm:text-6xl">{challenge.methodTitle}</h1>
-          </div>
-          <p className="max-w-2xl text-xl leading-9 text-muted">{challenge.methodIntro}</p>
-        </Container>
-      </section>
+    <sup className={styles.sourceNote}>
+      <a aria-label={`${label} ${index}`} href={`#source-${source}`}>[{index}]</a>
+    </sup>
+  );
+}
 
-      <section className="py-14">
-        <Container>
-          <div className="grid gap-5 md:grid-cols-2">
-            {challenge.steps.map(([title, body], index) => (
-              <article className="rounded-lg border border-line bg-surface p-7 shadow-card" key={title}>
-                <span className="grid size-12 place-items-center rounded-full bg-gold-soft font-serif text-2xl text-gold">
-                  {index + 1}
-                </span>
-                <h2 className="mt-6 font-serif text-3xl text-ink">{title}</h2>
-                <p className="mt-4 text-base leading-8 text-muted">{body}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
+function KeyIllustration({ caption }: { caption: string }) {
+  return (
+    <figure className={styles.scenarioFigure}>
+      <div aria-hidden="true" className={styles.keyDiagram}>
+        <span className={styles.keySymbol}><Icon name="key" size={38} /></span>
+        <span className={styles.keyConnection} />
+        <span className={styles.unlockedCoin}><Icon name="bitcoin" size={31} /></span>
+        <span className={styles.lockedCoin}><Icon name="lock" size={24} /></span>
+        <span className={styles.lockedCoin}><Icon name="lock" size={24} /></span>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
 
-      <section className="pb-16">
-        <Container><p className="mb-8 max-w-3xl text-base leading-8 text-muted">{priceCopy[locale].reference}</p></Container>
-        <Container>
-          <div className="grid gap-8 rounded-lg border border-line bg-surface p-8 shadow-card sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <p className="text-xs font-bold uppercase text-gold">{text.openSource}</p>
-              <h2 className="mt-3 font-serif text-4xl leading-tight text-ink">{copy.how.contributeTitle}</h2>
-              <p className="mt-4 max-w-3xl text-base leading-8 text-muted">{copy.how.contributeText}</p>
-              <p className="mt-4 text-sm text-muted">
-                {text.whitepaperReference}:{" "}
-                <Link className="font-bold text-ink underline decoration-gold underline-offset-4" href="https://bitcoin.org/bitcoin.pdf">
-                  bitcoin.org/bitcoin.pdf
-                </Link>
-              </p>
+function SignatureIllustration({ caption }: { caption: string }) {
+  return (
+    <figure className={styles.scenarioFigure}>
+      <div aria-hidden="true" className={styles.signatureDiagram}>
+        <div className={styles.signedPaper}>
+          <span className={styles.paperLine} />
+          <span className={styles.paperLine} />
+          <span className={styles.paperSignature}>Satoshi?</span>
+        </div>
+        <span className={styles.signatureSeal}><Icon name="check" size={28} /></span>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+export function HowItWorksPage() {
+  const { locale } = useLanguage();
+  const text = storyCopy[locale];
+  const challenge = challengeCopy[locale];
+  const budget = new Intl.NumberFormat(locale).format(1_000_000);
+
+  return (
+    <main className={styles.story} id="main-content">
+      <section className={styles.hero}>
+        <Container className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>{text.eyebrow}</p>
+            <h1>{text.title}</h1>
+            <p className={styles.heroIntro}>{text.intro}</p>
+            <p className={styles.heroNote}>{text.heroNote}</p>
+            <div className={styles.heroActions}>
+              <ButtonLink href="/collections" icon={<Icon name="arrowRight" size={17} />} size="lg">
+                {text.play}
+              </ButtonLink>
+              <a className={styles.storyAnchor} href="#the-beginning">
+                {text.readStory}<Icon className="rotate-90" name="arrowRight" size={16} />
+              </a>
             </div>
-            <ButtonLink href="/collections" icon={<Icon name="arrowRight" size={16} />} size="lg">
-              {copy.actions.startExploring}
-            </ButtonLink>
           </div>
+          <figure className={styles.heroFigure}>
+            <div className={styles.heroArt}>
+              <span aria-hidden="true" className={styles.heroBackdrop}>₿</span>
+              <Image
+                alt=""
+                className="artwork-image object-contain"
+                fill
+                preload
+                sizes="(min-width: 1024px) 620px, 100vw"
+                src={aboutImage}
+              />
+            </div>
+            <div className={styles.budgetTicket}>
+              <Icon name="bitcoin" size={22} />
+              <div><span>{text.imaginaryBudget}</span><strong>{budget} <small>BTC</small></strong></div>
+            </div>
+            <figcaption>{text.imageCaption}</figcaption>
+          </figure>
+        </Container>
+      </section>
+
+      <section className={styles.origin} id="the-beginning">
+        <Container>
+          <p className={styles.eyebrow}>{text.originEyebrow}</p>
+          <h2 className={styles.sectionTitle}>{text.originTitle}</h2>
+          <ol className={styles.timeline}>
+            {text.timeline.map((event) => (
+              <li key={event.source}>
+                <span className={styles.timelineDot} aria-hidden="true" />
+                <p className={styles.timelineDate}>{event.date}</p>
+                <h3>{event.title}</h3>
+                <p className={styles.body}>{event.body}<SourceNote label={text.sourceLink} source={event.source} /></p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      <section className={styles.estimate}>
+        <Container className={styles.estimateGrid}>
+          <div>
+            <p className={styles.eyebrow}>{text.estimateEyebrow}</p>
+            <h2 className={styles.sectionTitle}>{text.estimateTitle}</h2>
+            <div className={styles.prose}>
+              <p>{text.estimateBody}<SourceNote label={text.sourceLink} source="estimate" /></p>
+              <p>{text.estimateDetail}<SourceNote label={text.sourceLink} source="estimate" /><SourceNote label={text.sourceLink} source="wallets" /></p>
+              <p className={styles.gamePremise}>{text.estimateGame}</p>
+            </div>
+          </div>
+          <aside className={styles.evidenceSheet}>
+            <Icon className={styles.sheetIcon} name="coins" size={37} />
+            <span className={styles.estimateStamp}>{text.estimateStamp}</span>
+            <p className={styles.estimateNumber}>{text.estimateNumber}</p>
+            <p className={styles.estimateLabel}>{text.estimateLabel}</p>
+            <dl>
+              {text.evidenceLabels.map((label, index) => (
+                <div key={label}>
+                  <dt><span aria-hidden="true">0{index + 1}</span>{label}</dt>
+                  <dd>{text.evidenceValues[index]}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </Container>
+      </section>
+
+      <section className={styles.scenarios}>
+        <Container>
+          <div className={styles.scenarioIntro}>
+            <p className={styles.eyebrow}>{text.scenariosEyebrow}</p>
+            <h2 className={styles.sectionTitle}>{text.scenariosTitle}</h2>
+            <p className={styles.body}>{text.scenariosIntro}</p>
+          </div>
+          <div className={styles.scenarioGrid}>
+            <article className={styles.scenarioCard}>
+              <p className={styles.eyebrow}>{text.keyEyebrow}</p>
+              <h3>{text.keyTitle}</h3>
+              <KeyIllustration caption={text.keyVisual} />
+              <div className={styles.prose}>
+                <p>{text.keyBody}<SourceNote label={text.sourceLink} source="transactions" /></p>
+                <p>{text.keyDetail}<SourceNote label={text.sourceLink} source="wallets" /><SourceNote label={text.sourceLink} source="faq" /></p>
+              </div>
+            </article>
+            <article className={styles.scenarioCard}>
+              <p className={styles.eyebrow}>{text.returnEyebrow}</p>
+              <h3>{text.returnTitle}</h3>
+              <SignatureIllustration caption={text.returnVisual} />
+              <div className={styles.prose}>
+                <p>{text.returnBody}<SourceNote label={text.sourceLink} source="signature" /></p>
+                <p>{text.returnDetail}<SourceNote label={text.sourceLink} source="consensus" /><SourceNote label={text.sourceLink} source="faq" /></p>
+              </div>
+            </article>
+          </div>
+          <aside className={styles.marketNote}>
+            <span aria-hidden="true" className={styles.marketIcon}><Icon name="chart" size={30} /></span>
+            <div>
+              <p className={styles.eyebrow}>{text.marketLabel}</p>
+              <h3>{text.marketTitle}</h3>
+              <p className={styles.body}>{text.marketBody}<SourceNote label={text.sourceLink} source="faq" /></p>
+            </div>
+          </aside>
+        </Container>
+      </section>
+
+      <section className={styles.play}>
+        <Container>
+          <div className={styles.playGrid}>
+            <div className={styles.playInvitation}>
+              <p className={styles.eyebrow}>{text.playEyebrow}</p>
+              <h2 className={styles.sectionTitle}>{text.playTitle}</h2>
+              <p className={styles.body}>{text.playIntro}</p>
+              <ButtonLink href="/collections" icon={<Icon name="arrowRight" size={17} />} size="lg">
+                {text.play}
+              </ButtonLink>
+            </div>
+            <div>
+              <h3 className={styles.rulesTitle}>{text.rulesTitle}</h3>
+              <ol className={styles.rules}>
+                {challenge.steps.map(([title, body], index) => (
+                  <li key={title}>
+                    <span className={styles.ruleNumber} aria-hidden="true">0{index + 1}</span>
+                    <div><h4>{title}</h4><p>{body}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <p className={styles.quoteNote}><Icon name="clock" size={18} /><span>{text.quoteNote}</span></p>
+        </Container>
+      </section>
+
+      <section aria-labelledby="story-sources" className={styles.sources}>
+        <Container>
+          <p className={styles.eyebrow}>{text.sourcesEyebrow}</p>
+          <h2 id="story-sources">{text.sourcesTitle}</h2>
+          <p className={styles.body}>{text.sourcesIntro}</p>
+          <ol className={styles.sourceList}>
+            {storySources.map((source, index) => (
+              <li id={`source-${source.id}`} key={source.id}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <a href={source.href} rel="noreferrer" target="_blank">
+                  <strong>{text.sourceNames[index]}<Icon name="arrowRight" size={14} /></strong>
+                  <small>{source.publisher}</small>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <a className={styles.whitepaperLink} href="https://bitcoin.org/bitcoin.pdf" rel="noreferrer" target="_blank">
+            <Icon name="document" size={17} />{text.whitepaper}<Icon name="arrowRight" size={14} />
+          </a>
         </Container>
       </section>
     </main>
