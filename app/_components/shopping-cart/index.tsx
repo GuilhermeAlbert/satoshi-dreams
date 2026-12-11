@@ -1,12 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { getLocalizedItem, getLocalizedItems } from "@/data/catalog";
 import { challengeCopy } from "@/data/challenge-copy";
+import { sharingCopy } from "@/data/sharing-copy";
 import { encodeChallenge, satsPerBtc, unitSats } from "@/lib/challenge";
 import { basePath } from "@/lib/site-config";
 import { localizedPath } from "@/lib/i18n";
-import { downloadResultCard } from "@/lib/result-card";
 import { formatBtc, formatPercent } from "@/lib/utils";
 import { Icon } from "@/ui/components/icon";
 import { Modal } from "@/ui/components/modal";
@@ -16,13 +16,30 @@ import { LocalizedLink as Link } from "@/ui/components/localized-link";
 import { ShareActions } from "@/ui/components/share-actions";
 import { useLanguage } from "../language-provider";
 import { useChallenge } from "../challenge-provider";
+import { useCollectionImage } from "./use-collection-image";
 
 export function ShoppingCart() {
   const c = useChallenge();
   const { copy, locale } = useLanguage();
   const text = challengeCopy[locale];
+  const shareText = sharingCopy[locale];
   const [confirmReset, setConfirmReset] = useState(false);
-  const [imageError, setImageError] = useState(false);
+  const [imagePreview, setImagePreview] = useState(false);
+  const collectionImage = useCollectionImage(c.state, c.quote, locale, imagePreview);
+  const previewTitleRef = useRef<HTMLHeadingElement>(null);
+  const shareTriggerRef = useRef<HTMLButtonElement>(null);
+  const cartBodyRef = useRef<HTMLDivElement>(null);
+  const restoreShareFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (imagePreview) {
+      previewTitleRef.current?.focus({ preventScroll: true });
+      if (cartBodyRef.current) cartBodyRef.current.scrollTop = 0;
+    } else if (restoreShareFocus.current) {
+      restoreShareFocus.current = false;
+      // A cross-tab reset may have removed the share trigger entirely.
+      (shareTriggerRef.current ?? previewTitleRef.current)?.focus();
+    }
+  }, [imagePreview]);
   const shareUrl = `${basePath}${localizedPath("/collections", locale)}?challenge=${encodeURIComponent(encodeChallenge(c.state))}`;
   const suggestions = getLocalizedItems(locale)
     .filter((item) => c.canAdd(item.slug) > 0)
@@ -40,6 +57,22 @@ export function ShoppingCart() {
   function close() {
     c.setOpen(false);
     setConfirmReset(false);
+    restoreShareFocus.current = false;
+    setImagePreview(false);
+    collectionImage.clear();
+  }
+  function openImagePreview() {
+    setConfirmReset(false);
+    setImagePreview(true);
+  }
+  function backToCollection() {
+    restoreShareFocus.current = true;
+    setImagePreview(false);
+    collectionImage.clear();
+  }
+  function retryImage() {
+    previewTitleRef.current?.focus({ preventScroll: true });
+    void collectionImage.prepare(c.state, c.quote, locale);
   }
   const notice =
     c.notice && noticeItem ? (
@@ -111,8 +144,8 @@ export function ShoppingCart() {
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-gold">
               Satoshi Dreams
             </p>
-            <h2 id="cart-title" className="mt-2 font-serif text-3xl">
-              {c.state.finished ? text.result : text.collection}
+            <h2 id="cart-title" ref={previewTitleRef} tabIndex={-1} className="mt-2 font-serif text-3xl">
+              {imagePreview ? shareText.preview : c.state.finished ? text.result : text.collection}
             </h2>
           </div>
           <button
@@ -124,7 +157,49 @@ export function ShoppingCart() {
             <Icon name="close" size={20} />
           </button>
         </div>
-        <div className="cart-body overflow-y-auto overscroll-contain px-6 py-6 sm:px-8">
+        <div ref={cartBodyRef} className="cart-body overflow-y-auto overscroll-contain px-6 py-6 sm:px-8">
+          {imagePreview ? (
+            <section aria-busy={collectionImage.state.kind === "preparing"}>
+              <p className="text-sm leading-6 text-muted">{shareText.previewText}</p>
+              {collectionImage.state.kind === "preparing" && (
+                <div className="mt-5 flex min-h-64 items-center justify-center rounded-2xl border border-line bg-cream-deep p-8 text-center" role="status">
+                  <p className="text-sm font-semibold">{shareText.preparing}</p>
+                </div>
+              )}
+              {collectionImage.state.kind === "error" && (
+                <div className="mt-5 rounded-2xl border border-line p-5">
+                  <p className="text-sm leading-6 text-muted" role="alert">{shareText.imageFailed}</p>
+                  <button type="button" className="mt-4 min-h-11 font-bold underline underline-offset-4" onClick={retryImage}>{shareText.retry}</button>
+                </div>
+              )}
+              {collectionImage.state.kind === "ready" && (
+                <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-cream shadow-card">
+                  <Image
+                    unoptimized
+                    src={collectionImage.state.image.url}
+                    width={collectionImage.state.image.width}
+                    height={collectionImage.state.image.height}
+                    alt={shareText.previewAlt}
+                    className="h-auto w-full"
+                  />
+                </div>
+              )}
+              <div className="mt-6 border-t border-line pt-5">
+                <ShareActions
+                  nativeShare={false}
+                  label={shareText.links}
+                  copiedLabel={copy.actions.copied}
+                  copyLabel={copy.actions.copyLink}
+                  shareLabel={shareText.links}
+                  sharedLabel={copy.actions.shared}
+                  title="Satoshi Dreams"
+                  text={`${formatBtc(c.spentBtc, locale)} ${text.resultShare} (${formatPercent(c.percent, locale)}%).`}
+                  url={shareUrl}
+                />
+                <p className="mt-3 text-xs leading-6 text-muted">{shareText.linkHint}</p>
+              </div>
+            </section>
+          ) : (<>
           <div className="rounded-2xl bg-forest p-5 text-cream">
             <BudgetSummary />
             {milestone && (
@@ -248,35 +323,16 @@ export function ShoppingCart() {
             )}
           {c.state.items.length > 0 && (
             <section className="mt-7 border-t border-line pt-6">
-              <ShareActions
-                label={text.share}
-                copiedLabel={copy.actions.copied}
-                copyLabel={copy.actions.copyLink}
-                shareLabel={copy.actions.share}
-                sharedLabel={copy.actions.shared}
-                title="Satoshi Dreams"
-                text={`${formatBtc(c.spentBtc, locale)} ${text.resultShare} (${formatPercent(c.percent, locale)}%).`}
-                url={shareUrl}
-              />
               <button
-                className="mt-5 min-h-11 text-sm font-bold underline underline-offset-4"
+                ref={shareTriggerRef}
+                className="flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-cream"
                 type="button"
-                onClick={async () => {
-                  try {
-                    await downloadResultCard(c.state, c.quote, locale);
-                    setImageError(false);
-                  } catch {
-                    setImageError(true);
-                  }
-                }}
+                onClick={openImagePreview}
               >
-                {text.download} ↗
+                <Icon name="share" size={18} />
+                {shareText.open}
               </button>
-              {imageError && (
-                <p role="alert" className="text-sm text-muted">
-                  {text.imageFailed}
-                </p>
-              )}
+              <p className="mt-3 text-center text-xs leading-6 text-muted">{shareText.previewText}</p>
             </section>
           )}
           <p className="mt-6 text-xs leading-6 text-muted">
@@ -290,9 +346,36 @@ export function ShoppingCart() {
               UTC
             </time>
           </p>
+          </>)}
         </div>
         <div className="cart-footer border-t border-line bg-surface px-6 py-5 sm:px-8">
-          {confirmReset ? (
+          {imagePreview ? (
+            <div>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  disabled={collectionImage.state.kind !== "ready" || collectionImage.isSharing}
+                  onClick={collectionImage.share}
+                  className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-bold text-cream disabled:opacity-40"
+                >
+                  <Icon name="share" size={18} />
+                  {collectionImage.isSharing ? shareText.sharing : shareText.share}
+                </button>
+                <button
+                  type="button"
+                  disabled={collectionImage.state.kind !== "ready" || collectionImage.isSharing}
+                  onClick={collectionImage.download}
+                  className="min-h-12 flex-1 rounded-full border border-line px-5 py-3 text-sm font-bold disabled:opacity-40"
+                >
+                  {shareText.download} ↗
+                </button>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-muted" role={collectionImage.status === "shareFailed" ? "alert" : "status"} aria-live="polite">
+                {collectionImage.status !== "idle" && collectionImage.status !== "sharing" ? shareText[collectionImage.status] : ""}
+              </p>
+              <button type="button" className="mt-1 min-h-11 w-full text-center text-sm font-bold underline underline-offset-4" onClick={backToCollection}>{shareText.back}</button>
+            </div>
+          ) : confirmReset ? (
             <div>
               <h3 className="font-serif text-xl">{text.resetTitle}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">
