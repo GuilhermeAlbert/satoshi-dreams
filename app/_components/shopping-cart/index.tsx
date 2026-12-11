@@ -164,7 +164,7 @@ export function ShoppingCart() {
                       <Link
                         href={`/collections/${item.slug}`}
                         onClick={close}
-                        className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-cream-deep"
+                        aria-label={`${copy.actions.viewDetails}: ${item.name}`}                        className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-cream-deep"
                       >
                         <Image
                           src={item.image}
@@ -279,7 +279,7 @@ export function ShoppingCart() {
           <p className="mt-6 text-xs leading-6 text-muted">
             {text.safe}
             <br />
-            {text.frozen}:{" "}
+            {c.state.quote ? text.frozen : text.previewQuote}:{" "}
             <time dateTime={c.quote.fetchedAt}>
               {new Date(c.quote.fetchedAt).toLocaleString(locale, {
                 timeZone: "UTC",
