@@ -38,4 +38,10 @@ Challenges are stored at `satoshi-dreams.challenge.v2` on the browser’s origin
 
 ## Identity and accessibility
 
-The hooded mark is a native SVG in `ui/components/hood-mark`; `public/favicon.svg` uses the same paths. Fonts in `app/fonts/` are served locally through `next/font/local`, with their original SIL licenses included. Native dialogs provide modal focus containment and Escape handling. The shopping bag appears as a floating summary on desktop and a bottom sheet on mobile, with safe-area spacing, reduced-motion support and page padding to keep content reachable. Result cards are generated locally in the browser without an upload service.
+The hooded mark uses the illustrated `satoshi-hood.png` through `ui/components/hood-mark`; 64px and 180px PNG variants provide the favicon and Apple icon. Fonts in `app/fonts/` are served locally through `next/font/local`, with their original SIL licenses included. Native dialogs provide modal focus containment and Escape handling. The shopping bag appears as a floating summary on desktop and a bottom sheet on mobile, with safe-area spacing, reduced-motion support and page padding to keep content reachable.
+
+The theme follows the system unless the visitor saves a light or dark choice. The header's language and theme menus support keyboard navigation, Escape, outside-click dismissal and focus return. Language selection still preserves routes, filters and collection state.
+
+Collection images are generated locally with all purchases, illustrations, quantities, expenditure, remaining balance and the attempt's fixed quote. The preview prepares a PNG before the visitor invokes native file sharing. Browsers without image-file sharing receive an explicit download fallback; link, X and WhatsApp controls continue sharing the collection URL. A changed collection invalidates and regenerates its preview. Generation is bounded to 50 distinct purchases with small decoded thumbnails.
+
+The catalog's 35 absurd additions are defined in `data/absurd-dreams.ts`, including quantities per pack and all three translations. Their illustrative PNGs use the `art-` prefix and are optimized automatically during builds. The About image has its own new high-resolution asset path. See [artwork expansion](artwork-expansion.md) for the shared visual direction and prompts.
