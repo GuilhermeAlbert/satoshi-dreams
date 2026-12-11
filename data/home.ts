@@ -1,3 +1,4 @@
+import { assetPath } from "@/lib/site-config";
 import type { IconName } from "@/types";
 
 export type HomeImageCard = {
@@ -26,15 +27,15 @@ export type HomeMetric = {
 };
 
 export const imagePath = {
-  chambord: "/images/optimized/chambord.png",
-  daVinci: "/images/optimized/da-vinci.png",
-  ferrari: "/images/optimized/ferrari.png",
-  gulfstream: "/images/optimized/gulfstream.png",
-  hero: "/images/optimized/hero.png",
-  monaco: "/images/optimized/monaco.png",
-  necker: "/images/optimized/necker.png",
-  pizza: "/images/optimized/pizza.png",
-  satoshiAbout: "/images/optimized/satoshi-about.png",
+  chambord: assetPath("/images/optimized/chambord.png"),
+  daVinci: assetPath("/images/optimized/da-vinci.png"),
+  ferrari: assetPath("/images/optimized/ferrari.png"),
+  gulfstream: assetPath("/images/optimized/gulfstream.png"),
+  hero: assetPath("/images/optimized/hero.png"),
+  monaco: assetPath("/images/optimized/monaco.png"),
+  necker: assetPath("/images/optimized/necker.png"),
+  pizza: assetPath("/images/optimized/pizza.png"),
+  satoshiAbout: assetPath("/images/optimized/satoshi-about.png"),
 };
 
 export const homeCategories: HomeCategory[] = [

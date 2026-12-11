@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/ui/components/localized-link";
 import { aboutImage } from "@/data/catalog";
 import { Container } from "@/ui/components/container";
 import { Icon } from "@/ui/components/icon";
@@ -18,15 +18,14 @@ export function AboutHero() {
             {copy.nav.explore}
           </Link>
           <Icon className="text-muted/70" name="arrowRight" size={14} />
-          <span>about satoshi</span>
+          <span>{copy.about.eyebrow}</span>
         </nav>
 
         <div className="mt-12 grid gap-8 xl:grid-cols-[0.84fr_1.16fr] xl:items-center">
           <div>
             <p className="text-[13px] font-bold uppercase text-gold">{copy.about.eyebrow}</p>
             <h1 className="mt-7 max-w-[640px] font-serif text-[44px] leading-[1.02] text-ink sm:text-[46px] xl:text-[56px]">
-              <span className="block whitespace-nowrap">Who is Satoshi?</span>
-              <span className="block whitespace-nowrap">Maybe no one knows.</span>
+              {copy.about.title}
             </h1>
             <div className="mt-8 max-w-[520px] space-y-7 text-[15px] font-semibold leading-7 text-muted">
               <p>{copy.about.intro}</p>

@@ -6,23 +6,25 @@ import type {
   LocalizedCategory,
   LocalizedDreamItem,
 } from "@/types";
+import { assetPath } from "@/lib/site-config";
 import { relatedBySlug } from "./item-detail";
+import { statValueCopy } from "./stat-values";
 
 const images = {
-  chambord: "/images/optimized/chambord.png",
-  daVinci: "/images/optimized/da-vinci.png",
-  ferrari: "/images/optimized/ferrari.png",
-  gulfstream: "/images/optimized/gulfstream.png",
-  hero: "/images/optimized/hero.png",
-  monaco: "/images/optimized/monaco.png",
-  necker: "/images/optimized/necker.png",
-  pizza: "/images/optimized/pizza.png",
-  satoshiAbout: "/images/optimized/satoshi-about.png",
+  chambord: assetPath("/images/webp/chambord.webp"),
+  daVinci: assetPath("/images/webp/da-vinci.webp"),
+  ferrari: assetPath("/images/webp/ferrari.webp"),
+  gulfstream: assetPath("/images/webp/gulfstream.webp"),
+  hero: assetPath("/images/webp/hero.webp"),
+  monaco: assetPath("/images/webp/monaco.webp"),
+  necker: assetPath("/images/webp/necker.webp"),
+  pizza: assetPath("/images/webp/pizza.webp"),
+  satoshiAbout: assetPath("/images/webp/satoshi-about.webp"),
 } as const;
 
 export const heroImage = images.hero;
 export const aboutImage = images.satoshiAbout;
-export const coverImage = "/images/optimized/cover.png";
+export const coverImage = assetPath("/images/optimized/cover.png");
 
 export const categories: Category[] = [
   {
@@ -123,7 +125,7 @@ export const dreamItems: DreamItem[] = [
     category: "luxury",
     image: images.gulfstream,
     priceBtc: 19000,
-    priceUsd: 1_290_000_000,
+    priceUsd: 1387000000,
     alt: {
       en: "Illustrated Gulfstream G650ER parked with a soft editorial backdrop",
       "pt-br": "Ilustração de um Gulfstream G650ER estacionado com fundo editorial suave",
@@ -185,7 +187,7 @@ export const dreamItems: DreamItem[] = [
     category: "territories",
     image: images.monaco,
     priceBtc: 4_200_000,
-    priceUsd: 306_000_000_000,
+    priceUsd: 306600000000,
     alt: {
       en: "Illustrated Monaco coastline with yachts, mountains and historic buildings",
       "pt-br": "Ilustração da costa de Mônaco com iates, montanhas e edifícios históricos",
@@ -247,7 +249,7 @@ export const dreamItems: DreamItem[] = [
     category: "territories",
     image: images.necker,
     priceBtc: 78000,
-    priceUsd: 5_700_000_000,
+    priceUsd: 5694000000,
     alt: {
       en: "Illustrated tropical private island with palm trees and clear water",
       "pt-br": "Ilustração de ilha tropical privada com palmeiras e água clara",
@@ -304,7 +306,7 @@ export const dreamItems: DreamItem[] = [
     category: "art",
     image: images.chambord,
     priceBtc: 6370,
-    priceUsd: 465_000_000,
+    priceUsd: 465010000,
     alt: {
       en: "Illustrated French castle with green roofs and formal grounds",
       "pt-br": "Ilustração de castelo francês com telhados verdes e jardins formais",
@@ -361,7 +363,7 @@ export const dreamItems: DreamItem[] = [
     category: "art",
     image: images.daVinci,
     priceBtc: 6800,
-    priceUsd: 496_000_000,
+    priceUsd: 496400000,
     alt: {
       en: "Illustrated framed Renaissance painting in a warm gallery setting",
       "pt-br": "Ilustração de pintura renascentista emoldurada em ambiente de galeria",
@@ -418,7 +420,7 @@ export const dreamItems: DreamItem[] = [
     category: "luxury",
     image: images.ferrari,
     priceBtc: 4780,
-    priceUsd: 349_000_000,
+    priceUsd: 348940000,
     alt: {
       en: "Illustrated white supercar in a refined editorial scene",
       "pt-br": "Ilustração de supercarro branco em cena editorial refinada",
@@ -475,7 +477,7 @@ export const dreamItems: DreamItem[] = [
     category: "technology",
     image: images.hero,
     priceBtc: 1950,
-    priceUsd: 142_000_000,
+    priceUsd: 142350000,
     alt: {
       en: "Illustrated Satoshi scene with aircraft, yacht, castle and a speculative future atmosphere",
       "pt-br": "Cena ilustrada de Satoshi com avião, iate, castelo e atmosfera de futuro especulativo",
@@ -532,7 +534,7 @@ export const dreamItems: DreamItem[] = [
     category: "absurd",
     image: images.pizza,
     priceBtc: 300000,
-    priceUsd: 21_900_000_000,
+    priceUsd: 21900000000,
     alt: {
       en: "Illustrated slice of pizza with a clean editorial background",
       "pt-br": "Ilustração de fatia de pizza com fundo editorial limpo",
@@ -626,7 +628,7 @@ export function localizeItem(item: DreamItem, locale: Locale): LocalizedDreamIte
     shortDescription: item.shortDescription[locale],
     stats: item.stats.map((stat) => ({
       label: stat.label[locale],
-      value: stat.value,
+      value: statValueCopy[stat.value]?.[locale] ?? stat.value,
     })),
     trivia: item.trivia.map((entry) => entry[locale]),
   };
@@ -636,6 +638,7 @@ export function localizeCategory(category: Category, locale: Locale): LocalizedC
   return {
     ...category,
     description: category.description[locale],
+    itemCount: dreamItems.filter((item) => item.category === category.id).length,
     title: category.title[locale],
   };
 }

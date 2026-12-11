@@ -1,55 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { createCollectionStore } from "@/lib/collection-store";
 
-const storageKey = "satoshi-dreams.collection";
-
-function readCollection() {
-  if (typeof window === "undefined") {
-    return [];
-  }
-
-  try {
-    const raw = window.localStorage.getItem(storageKey);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((value) => typeof value === "string") : [];
-  } catch {
-    return [];
-  }
-}
+const store = createCollectionStore();
+const empty: string[] = [];
+const getServerSnapshot = () => empty;
 
 export function useLocalCollection() {
-  const [slugs, setSlugs] = useState<string[]>([]);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      setSlugs(readCollection());
-    }, 0);
-
-    return () => window.clearTimeout(timeout);
-  }, []);
-
-  const persist = useCallback((nextSlugs: string[]) => {
-    setSlugs(nextSlugs);
-    window.localStorage.setItem(storageKey, JSON.stringify(nextSlugs));
-  }, []);
-
-  const toggle = useCallback(
-    (slug: string) => {
-      const nextSlugs = slugs.includes(slug)
-        ? slugs.filter((currentSlug) => currentSlug !== slug)
-        : [...slugs, slug];
-
-      persist(nextSlugs);
-    },
-    [persist, slugs],
-  );
-
-  const collectionSet = useMemo(() => new Set(slugs), [slugs]);
-
+  const current = useSyncExternalStore(store.subscribe, store.getSnapshot, getServerSnapshot);
   return {
-    has: (slug: string) => collectionSet.has(slug),
-    slugs,
-    toggle,
+    slugs: current,
+    has: (slug: string) => current.includes(slug),
+    toggle: store.toggle,
+    add: store.add,
   };
 }

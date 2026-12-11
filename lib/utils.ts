@@ -20,7 +20,7 @@ export function formatBtc(value: number, locale: Locale) {
   };
 
   return `${new Intl.NumberFormat(localeMap[locale], {
-    maximumFractionDigits: value < 1 ? 4 : 0,
+    maximumFractionDigits: value < 1 ? 8 : value < 100 ? 2 : 0,
   }).format(value)} BTC`;
 }
 
@@ -31,7 +31,7 @@ export function formatUsd(value: number, locale: Locale) {
       million: "million USD",
     },
     "pt-br": {
-      billion: "bilhão USD",
+      billion: "bilhões USD",
       million: "milhões USD",
     },
     es: {
@@ -40,6 +40,9 @@ export function formatUsd(value: number, locale: Locale) {
     },
   };
 
+  if (value < 1_000_000) {
+    return `≈ ${new Intl.NumberFormat(locale === "en" ? "en-US" : locale === "pt-br" ? "pt-BR" : "es-ES", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value)}`;
+  }
   const divisor = value >= 1_000_000_000 ? 1_000_000_000 : 1_000_000;
   const unit = value >= 1_000_000_000 ? units[locale].billion : units[locale].million;
   const amount = value / divisor;
@@ -52,11 +55,11 @@ export function formatUsd(value: number, locale: Locale) {
 }
 
 export function getFortuneShare(priceBtc: number) {
-  return Math.min(100, Number(((priceBtc / 1_000_000) * 100).toFixed(1)));
+  return (priceBtc / 1_000_000) * 100;
 }
 
 export function formatPercent(value: number, locale: Locale) {
   return new Intl.NumberFormat(locale === "en" ? "en-US" : locale === "pt-br" ? "pt-BR" : "es-ES", {
-    maximumFractionDigits: 1,
+    maximumFractionDigits: value > 0 && value < 0.1 ? 6 : 1,
   }).format(value);
 }

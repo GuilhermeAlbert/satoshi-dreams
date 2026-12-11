@@ -4,9 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "build": "next build --webpack",
+    "start": "node scripts/serve-export.mjs",
+    "lint": "eslint --max-warnings=0",
+    "test": "node --import ./scripts/register-test-aliases.mjs --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify:export": "node --import ./scripts/register-test-aliases.mjs scripts/verify-export.mjs",
+    "prebuild": "node scripts/prepare-images.mjs && node scripts/update-bitcoin-price.mjs",
+    "predev": "node scripts/prepare-images.mjs"
   },
   "dependencies": {
     "next": "16.2.6",
@@ -21,6 +26,11 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "sharp": "0.34.5"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
   }
 }

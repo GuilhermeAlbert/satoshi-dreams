@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/ui/components/localized-link";
 import { Icon } from "@/ui/components/icon";
 import type { ItemBreadcrumbProps } from "./types";
 

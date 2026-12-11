@@ -1,12 +1,2 @@
-import type { Metadata } from "next";
-import { siteCopy } from "@/data/site";
-import { HowItWorksPage } from "./_components/how-it-works-page";
-
-export const metadata: Metadata = {
-  title: siteCopy.en.nav.howItWorks,
-  description: siteCopy.en.how.intro,
-};
-
-export default function Page() {
-  return <HowItWorksPage />;
-}
+import { LocaleRedirect } from "@/app/_components/locale-redirect";
+export default function Page() { return <LocaleRedirect path="/how-it-works" />; }

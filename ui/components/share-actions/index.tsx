@@ -1,68 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/ui/components/icon";
+import { useLanguage } from "@/app/_components/language-provider";
+import { experienceCopy } from "@/data/experience";
 import type { ShareActionsProps } from "./types";
 
-export function ShareActions({ copiedLabel, copyLabel, label, shareLabel, sharedLabel, text, title }: ShareActionsProps) {
-  const [status, setStatus] = useState<"idle" | "copied" | "shared">("idle");
-
-  async function copyCurrentUrl() {
-    if (!navigator.clipboard) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(window.location.href);
-    setStatus("copied");
-    window.setTimeout(() => setStatus("idle"), 1600);
+export function ShareActions({ copiedLabel, copyLabel, label, shareLabel, sharedLabel, text, title, url }: ShareActionsProps) {
+  const { locale } = useLanguage();
+  const extra = experienceCopy[locale];
+  const [status, setStatus] = useState<"idle" | "copied" | "shared" | "error">("idle");
+  const [fallbackUrl, setFallbackUrl] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  function currentUrl() { return url ? new URL(url, window.location.origin).href : window.location.href; }
+  function done(value: "copied" | "shared") {
+    if (timer.current) clearTimeout(timer.current);
+    setStatus(value);
+    timer.current = setTimeout(() => setStatus("idle"), 2000);
   }
-
-  function openShareUrl(kind: "twitter" | "whatsapp") {
-    const url = window.location.href;
-    const params = new URLSearchParams({
-      text: `${title} — ${text}`,
-      url,
-    });
-    const target =
-      kind === "twitter"
-        ? `https://twitter.com/intent/tweet?${params.toString()}`
-        : `https://wa.me/?text=${encodeURIComponent(`${title} — ${text} ${url}`)}`;
-
-    window.open(target, "_blank", "noopener,noreferrer");
-    setStatus("shared");
-    window.setTimeout(() => setStatus("idle"), 1600);
+  async function copy() {
+    try { await navigator.clipboard.writeText(currentUrl()); done("copied"); }
+    catch { setFallbackUrl(currentUrl()); setStatus("error"); }
   }
-
-  return (
-    <div className="flex items-center gap-4">
-      <span className="text-[15px] font-bold lowercase text-ink">{label}</span>
-      <button
-        aria-label={`${shareLabel}: Twitter`}
-        className="grid size-12 place-items-center rounded-full border border-line bg-surface text-muted transition hover:border-ink/20 hover:text-ink"
-        onClick={() => openShareUrl("twitter")}
-        type="button"
-      >
-        <Icon name="twitter" size={21} />
-      </button>
-      <button
-        aria-label={copyLabel}
-        className="grid size-12 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-ink/20"
-        onClick={copyCurrentUrl}
-        type="button"
-      >
-        <Icon name="link" size={21} />
-      </button>
-      <button
-        aria-label={`${shareLabel}: WhatsApp`}
-        className="grid size-12 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-ink/20"
-        onClick={() => openShareUrl("whatsapp")}
-        type="button"
-      >
-        <Icon name="whatsapp" size={21} />
-      </button>
-      <span className="min-w-14 text-xs font-bold uppercase text-gold">
-        {status === "copied" ? copiedLabel : status === "shared" ? sharedLabel : ""}
-      </span>
+  async function share() {
+    if (!navigator.share) { await copy(); return; }
+    try { await navigator.share({title,text,url:currentUrl()}); done("shared"); }
+    catch (error) { if (!(error instanceof DOMException && error.name === "AbortError")) { setFallbackUrl(currentUrl()); setStatus("error"); } }
+  }
+  function social(kind: "twitter" | "whatsapp") {
+    const content = `${title}. ${text} ${currentUrl()}`;
+    window.open(kind === "twitter" ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(content)}` : `https://wa.me/?text=${encodeURIComponent(content)}`, "_blank", "noopener,noreferrer");
+  }
+  const buttonClass = "grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink hover:border-gold";
+  return <div>
+    <div className="flex flex-wrap items-center gap-3"><span className="w-full text-sm font-bold sm:w-auto">{label}</span>
+      <button aria-label={copyLabel} className={buttonClass} type="button" onClick={copy}><Icon name="link" size={20} /></button>
+      <button aria-label={shareLabel} className={buttonClass} type="button" onClick={share}><Icon name="share" size={20} /></button>
+      <button aria-label={`${shareLabel}: X`} className={buttonClass} type="button" onClick={() => social("twitter")}><Icon name="twitter" size={20} /></button>
+      <button aria-label={`${shareLabel}: WhatsApp`} className={buttonClass} type="button" onClick={() => social("whatsapp")}><Icon name="whatsapp" size={20} /></button>
+      <span className="text-xs font-bold text-gold" role="status">{status === "copied" ? copiedLabel : status === "shared" ? sharedLabel : ""}</span>
     </div>
-  );
+    {status === "error" ? <label className="mt-4 block text-sm text-muted">{extra.copyFailed}<input aria-label={extra.link} className="mt-2 block w-full rounded border border-line bg-surface p-3" readOnly value={fallbackUrl} onFocus={event => event.target.select()} /></label> : null}
+  </div>;
 }

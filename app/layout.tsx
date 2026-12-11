@@ -1,48 +1,10 @@
 import type { Metadata } from "next";
-import { siteCopy, siteUrl } from "@/data/site";
-import { Footer } from "./_components/footer";
-import { Header } from "./_components/header";
-import { LanguageProvider } from "./_components/language-provider";
+import { siteCopy } from "@/data/site";
+import { siteUrl, assetPath } from "@/lib/site-config";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: siteCopy.en.title,
-    template: `%s | ${siteCopy.en.title}`,
-  },
-  description: siteCopy.en.description,
-  openGraph: {
-    description: siteCopy.en.description,
-    images: ["/images/optimized/cover.png"],
-    siteName: siteCopy.en.title,
-    title: siteCopy.en.title,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    description: siteCopy.en.description,
-    images: ["/images/optimized/cover.png"],
-    title: siteCopy.en.title,
-  },
-};
+export const metadata: Metadata = { metadataBase: new URL(siteUrl), title: "Satoshi Dreams", description: siteCopy.en.description, icons: { icon: assetPath("/favicon.svg") } };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body>
-        <LanguageProvider>
-          <div className="min-h-screen bg-cream text-ink">
-            <Header />
-            {children}
-            <Footer />
-          </div>
-        </LanguageProvider>
-      </body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
 }

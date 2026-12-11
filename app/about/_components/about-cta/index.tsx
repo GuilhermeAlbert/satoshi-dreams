@@ -30,7 +30,7 @@ export function AboutCta() {
           />
 
           <div className="relative z-10 mx-auto flex min-h-[250px] max-w-[520px] flex-col justify-center px-8 py-8">
-            <p className="text-[12px] font-bold uppercase text-gold">And what would you do?</p>
+            <p className="text-[12px] font-bold uppercase text-gold">{copy.home.eyebrow}</p>
             <h2 className="mt-4 font-serif text-[34px] leading-tight text-ink">{copy.home.closingTitle}</h2>
             <ButtonLink className="mt-5 h-11 w-fit px-5 text-[13px] text-cream" href="/collections" icon={<Icon name="arrowRight" size={18} />} size="sm">
               {copy.actions.startExploring}

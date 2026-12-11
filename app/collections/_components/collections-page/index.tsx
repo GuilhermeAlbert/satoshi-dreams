@@ -1,144 +1,71 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
-import { aboutImage, getLocalizedCategories, getLocalizedItems } from "@/data/catalog";
+import { useEffect, useMemo, useRef } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { getLocalizedCategories, getLocalizedItems } from "@/data/catalog";
+import { experienceCopy } from "@/data/experience";
 import { useLocalCollection } from "@/hooks/use-local-collection";
+import { encodeCollection, parseCollection } from "@/lib/collections";
+import { localizedPath } from "@/lib/i18n";
+import { basePath } from "@/lib/site-config";
 import { cx } from "@/lib/utils";
-import { ButtonLink } from "@/ui/components/button";
 import { Container } from "@/ui/components/container";
 import { DreamCard } from "@/ui/components/dream-card";
-import { Icon } from "@/ui/components/icon";
+import { ShareActions } from "@/ui/components/share-actions";
 import { useLanguage } from "@/app/_components/language-provider";
-import type { CategoryFilter } from "./types";
+
+function normalize(value: string) { return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
 
 export function CollectionsPage() {
   const { copy, locale } = useLanguage();
-  const categories = useMemo(() => getLocalizedCategories(locale), [locale]);
-  const items = useMemo(() => getLocalizedItems(locale), [locale]);
+  const text = experienceCopy[locale];
+  const categories = getLocalizedCategories(locale).filter(entry => entry.itemCount > 0);
+  const items = getLocalizedItems(locale);
   const collection = useLocalCollection();
-  const [category, setCategory] = useState<CategoryFilter>("all");
-  const [query, setQuery] = useState("");
-  const [savedOnly, setSavedOnly] = useState(false);
-
+  const params = useSearchParams();
+  const pathname = usePathname();
+  const searchInput = useRef<HTMLInputElement>(null);
+  const requestedCategory = params.get("category");
+  const category = categories.some(entry => entry.id === requestedCategory) ? requestedCategory : "all";
+  const query = params.get("q") ?? "";
   useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      const initialCategory = new URLSearchParams(window.location.search).get("category");
+    if (searchInput.current && document.activeElement !== searchInput.current) searchInput.current.value = query;
+    const syncHistory = () => { if (searchInput.current) searchInput.current.value = new URLSearchParams(window.location.search).get("q") ?? ""; };
+    window.addEventListener("popstate", syncHistory);
+    return () => window.removeEventListener("popstate", syncHistory);
+  }, [query]);
+  const savedOnly = params.get("saved") === "1";
+  const isShared = params.has("dreams");
+  const shared = useMemo(() => parseCollection(params.get("dreams")), [params]);
+  const filteredItems = items.filter(item => (category === "all" || item.category === category) && (!savedOnly || collection.has(item.slug)) && (!isShared || shared.includes(item.slug)) && normalize(`${item.name} ${item.shortDescription} ${item.eyebrow}`).includes(normalize(query)));
 
-      if (categories.some((entry) => entry.id === initialCategory)) {
-        setCategory(initialCategory as CategoryFilter);
-      }
-    }, 0);
+  function update(key: string, value: string | null) {
+    const next = new URLSearchParams(params.toString());
+    if (value) next.set(key,value); else next.delete(key);
+    window.history.replaceState(null, "", `${basePath}${pathname}${next.size ? `?${next}` : ""}`);
+  }
+  const shareUrl = `${basePath}${localizedPath("/collections",locale)}?dreams=${encodeURIComponent(encodeCollection(collection.slugs))}`;
 
-    return () => window.clearTimeout(timeout);
-  }, [categories]);
-
-  const filteredItems = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-
-    return items.filter((item) => {
-      const matchesCategory = category === "all" || item.category === category;
-      const matchesSaved = !savedOnly || collection.has(item.slug);
-      const matchesQuery =
-        normalizedQuery.length === 0 ||
-        item.name.toLowerCase().includes(normalizedQuery) ||
-        item.shortDescription.toLowerCase().includes(normalizedQuery) ||
-        item.eyebrow.toLowerCase().includes(normalizedQuery);
-
-      return matchesCategory && matchesSaved && matchesQuery;
-    });
-  }, [category, collection, items, query, savedOnly]);
-
-  return (
-    <main>
-      <section className="overflow-hidden border-b border-line">
-        <Container className="grid gap-10 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:py-20" size="wide">
-          <div>
-            <p className="text-xs font-bold uppercase text-gold">{copy.collections.eyebrow}</p>
-            <h1 className="mt-5 max-w-2xl font-serif text-5xl leading-tight text-ink sm:text-6xl">
-              {copy.collections.title}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">{copy.collections.subtitle}</p>
-            <ButtonLink className="mt-8 w-fit" href="/how-it-works" icon={<Icon name="arrowRight" size={16} />} variant="secondary">
-              {copy.collections.cta}
-            </ButtonLink>
-          </div>
-          <div className="relative min-h-[300px] lg:min-h-[430px]">
-            <span className="absolute left-[18%] top-[4%] h-[88%] w-[68%] rounded-full bg-gold-soft/50" />
-            <Image alt="" className="artwork-image soft-image-mask object-contain" fill sizes="(min-width: 1024px) 50vw, 100vw" src={aboutImage} />
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-12">
-        <Container>
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <h2 className="font-serif text-3xl text-ink">{copy.collections.browserTitle}</h2>
-            <div className="flex flex-col gap-3 sm:flex-row xl:justify-end">
-              <label className="relative block min-w-0 sm:w-80">
-                <span className="sr-only">{copy.common.searchPlaceholder}</span>
-                <input
-                  className="h-12 w-full rounded-full border border-line bg-surface px-5 pr-12 text-sm outline-none transition placeholder:text-muted/70 focus:border-gold"
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder={copy.common.searchPlaceholder}
-                  value={query}
-                />
-                <Icon className="absolute right-5 top-1/2 -translate-y-1/2 text-muted" name="spark" size={16} />
-              </label>
-              <button
-                aria-pressed={savedOnly}
-                className={cx(
-                  "inline-flex h-12 items-center justify-center gap-2 rounded-full border px-5 text-sm font-bold transition",
-                  savedOnly ? "border-ink bg-ink text-cream" : "border-line bg-surface text-ink hover:border-ink/20",
-                )}
-                onClick={() => setSavedOnly((current) => !current)}
-                type="button"
-              >
-                <Icon name="bookmark" size={16} />
-                {copy.common.savedOnly}
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            <button
-              className={cx(
-                "rounded-full border px-5 py-3 text-sm font-bold transition",
-                category === "all" ? "border-ink bg-ink text-cream" : "border-line bg-surface text-ink hover:border-ink/20",
-              )}
-              onClick={() => setCategory("all")}
-              type="button"
-            >
-              {copy.common.allCategories}
-            </button>
-            {categories.map((entry) => (
-              <button
-                className={cx(
-                  "rounded-full border px-5 py-3 text-sm font-bold transition",
-                  category === entry.id ? "border-ink bg-ink text-cream" : "border-line bg-surface text-ink hover:border-ink/20",
-                )}
-                key={entry.id}
-                onClick={() => setCategory(entry.id)}
-                type="button"
-              >
-                {entry.title}
-              </button>
-            ))}
-          </div>
-
-          {filteredItems.length > 0 ? (
-            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {filteredItems.map((item, index) => (
-                <DreamCard item={item} key={item.slug} locale={locale} priority={index < 4} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-8 rounded-lg border border-line bg-surface p-10 text-center shadow-card">
-              <p className="font-serif text-3xl text-ink">{savedOnly ? copy.common.savedEmpty : copy.common.noResults}</p>
-            </div>
-          )}
-        </Container>
-      </section>
-    </main>
-  );
+  return <main id="main-content">
+    <section className="border-b border-line py-12 sm:py-16"><Container size="wide">
+      <p className="text-xs font-bold uppercase text-gold">{copy.collections.eyebrow}</p>
+      <h1 className="mt-5 max-w-3xl font-serif text-5xl leading-tight sm:text-6xl">{isShared ? text.sharedCollection : copy.collections.title}</h1>
+      <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{copy.collections.subtitle}</p>
+      <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">{text.savedNote}</p>
+    </Container></section>
+    <section className="py-10"><Container size="wide">
+      <div className="flex flex-wrap items-center justify-between gap-5">
+        <h2 className="font-serif text-3xl">{copy.collections.browserTitle}</h2>
+        <label className="w-full sm:max-w-sm"><span className="sr-only">{copy.common.searchPlaceholder}</span><input type="search" className="h-12 w-full rounded-full border border-line bg-surface px-5 text-sm" ref={searchInput} defaultValue={query} placeholder={copy.common.searchPlaceholder} onChange={event => update("q",event.target.value)} /></label>
+      </div>
+      <div className="mt-7 flex flex-wrap gap-3" aria-label={copy.home.categoriesTitle}>
+        {[{id:"all",title:copy.common.allCategories},...categories].map(entry => <button aria-pressed={category === entry.id} className={cx("rounded-full border px-5 py-3 text-sm font-bold", category === entry.id ? "border-ink bg-ink text-cream" : "border-line bg-surface")} key={entry.id} type="button" onClick={() => update("category",entry.id === "all" ? null : entry.id)}>{entry.title}</button>)}
+        <button aria-pressed={savedOnly} className={cx("rounded-full border px-5 py-3 text-sm font-bold", savedOnly ? "border-gold bg-gold-soft" : "border-line bg-surface")} type="button" onClick={() => update("saved",savedOnly ? null : "1")}>{text.saved} ({collection.slugs.length})</button>
+      </div>
+      {isShared && shared.length > 0 ? <button type="button" onClick={() => collection.add(shared)} className="mt-6 rounded-full bg-ink px-6 py-3 font-bold text-cream">{shared.every(slug => collection.has(slug)) ? copy.actions.addedToCollection : text.saveShared}</button> : null}
+      {collection.slugs.length > 0 ? <div className="mt-6"><ShareActions label={text.shareCollection} copiedLabel={copy.actions.copied} copyLabel={copy.actions.copyLink} shareLabel={copy.actions.share} sharedLabel={copy.actions.shared} title="Satoshi Dreams" text={text.collection} url={shareUrl} /></div> : null}
+      <p className="mt-7 text-sm text-muted" role="status">{filteredItems.length} {text.count}</p>
+      {filteredItems.length > 0 ? <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{filteredItems.map(item => <DreamCard item={item} key={item.slug} locale={locale} />)}</div> : <div className="mt-5 rounded-xl border border-line bg-surface p-10 text-center"><p className="font-serif text-2xl">{isShared && shared.length === 0 ? text.emptyShared : savedOnly ? copy.common.savedEmpty : copy.common.noResults}</p><button className="mt-5 font-bold underline underline-offset-4" onClick={() => { if (searchInput.current) searchInput.current.value = ""; window.history.replaceState(null, "", `${basePath}${pathname}`); }} type="button">{text.clearFilters}</button></div>}
+    </Container></section>
+  </main>;
 }

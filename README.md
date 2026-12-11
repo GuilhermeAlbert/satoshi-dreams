@@ -1,70 +1,39 @@
-![Satoshi Dreams Cover](public/cover.png)
+![Satoshi Dreams](public/images/optimized/cover.png)
 
 # Satoshi Dreams
 
-> What could Satoshi buy today?
+What could Satoshi buy with an imaginary one million BTC?
 
-Satoshi Dreams is an open source visual experiment imagining what could happen if Satoshi Nakamoto suddenly came back with access to the legendary 1 million BTC.
+An open source, illustrated shopping list of jets, islands, art and improbable purchases. The Bitcoin quote comes from Coinbase; item prices are illustrative USD estimates. Countries and cultural heritage are not actually for sale.
 
-Planes. Countries. Football clubs. Castles. Rockets. Entire companies. Ridiculous things. Beautiful things.
-
-This project transforms the scale of Bitcoin into a playful and shareable exploration experience.
-
-## What is this?
-
-Satoshi Dreams is not a financial simulator.
-
-It is a satirical and artistic project inspired by internet culture, Bitcoin mythology, design, and imagination.
-
-Users can explore absurd purchases, save personal collections locally in the browser, and share them with friends.
+**[Explore Satoshi Dreams](https://guilhermealbert.github.io/satoshi-dreams/)**
 
 ## Features
 
-- Explore iconic and absurd items
-- Save personal collections locally
-- Beautiful editorial-style illustrations
-- Shareable item pages
-- Open source and community-driven
-- Multi-language support
+- Eight illustrated dreams with their own detail and share pages.
+- English, Brazilian Portuguese and Spanish, with browser language detection and a saved language choice.
+- Current BTC/USD quote, refreshed every five minutes, with a dated offline fallback.
+- Search, category filters and saved-only browsing.
+- Collections saved in the browser and shareable through a link.
+- Copy, native sharing, X and WhatsApp actions.
+- Static pages, localized metadata, social previews, sitemap and a 404 page.
+- Responsive layouts, keyboard navigation and reduced-motion support.
 
-## Categories
+## Run locally
 
-- Countries
-- Islands
-- Cars
-- Rockets
-- Art
-- Football clubs
-- Cities
-- Jets
-- Yachts
-- Completely absurd ideas
+Requires Node.js 24 or later.
 
-## Philosophy
+```sh
+npm ci
+npm run dev
+```
 
-Bitcoin belongs to internet culture.
+See [development and deployment](docs/deployment.md) for production builds, checks, GitHub Pages and catalog editing.
 
-Satoshi Dreams does too.
+## Contribute
 
-## Open Source
-
-Contributions are welcome.
-
-You can help by:
-
-- adding new items
-- improving illustrations
-- translating content
-- fixing UI details
-- improving accessibility
-- proposing absurd ideas
-
-## Disclaimer
-
-This project is fictional, satirical, and artistic.
-
-Nothing here should be interpreted as financial advice or real valuation data.
+Add an item, improve a translation or illustration, fix a bug, or suggest an impossible purchase. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT
+MIT. The project is fictional and satirical. The shopping list is entertainment, not a valuation service or financial advice.

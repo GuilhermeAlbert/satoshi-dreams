@@ -1,82 +1,35 @@
 "use client";
 
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/ui/components/localized-link";
 import { usePathname } from "next/navigation";
-import { getNavItems } from "@/data/site";
-import { ButtonLink } from "@/ui/components/button";
-import { Icon } from "@/ui/components/icon";
+import { getNavItems, localeNames } from "@/data/site";
+import { experienceCopy } from "@/data/experience";
+import { localizedPath } from "@/lib/i18n";
+import { locales, type Locale } from "@/types";
 import { useLanguage } from "../language-provider";
 import { Logo } from "./logo";
-import type { HeaderLinkState } from "./types";
-import type { Locale } from "@/types";
-
-const localeCycle: Locale[] = ["en", "pt-br", "es"];
 
 export function Header() {
   const pathname = usePathname();
-  const { copy, locale, setLocale } = useLanguage();
-  const navItems: HeaderLinkState[] = getNavItems(locale)
-    .filter((item) => item.href !== "/how-it-works")
-    .map((item) => ({
-      ...item,
-      isActive:
-        pathname === item.href ||
-        (item.href === "/" && pathname.startsWith("/collections/")),
-    }));
-
-  function cycleLocale() {
-    const nextLocale = localeCycle[(localeCycle.indexOf(locale) + 1) % localeCycle.length];
-    setLocale(nextLocale);
+  const { locale, setLocale } = useLanguage();
+  const extra = experienceCopy[locale];
+  const links = getNavItems(locale);
+  function active(href: string) {
+    const target = localizedPath(href, locale);
+    return pathname.replace(/\/$/, "") === target.replace(/\/$/, "") || (href === "/collections" && pathname.includes("/collections/"));
   }
-
-  return (
-    <header className="relative z-40 bg-transparent">
-      <div className="mx-auto grid h-[92px] w-full max-w-[1380px] grid-cols-[auto_1fr_auto] items-center gap-4 px-5 sm:px-8 lg:h-[112px] lg:px-12">
-        <Link
-          aria-label="Satoshi Dreams"
-          className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
-          href="/"
-        >
-          <Logo />
-        </Link>
-
-        <nav aria-label="Main navigation" className="hidden items-center justify-center gap-14 text-[13px] font-semibold lg:flex">
-          {navItems.map((item) => (
-            <Link
-              aria-current={item.isActive ? "page" : undefined}
-              className="relative rounded-sm py-3 text-ink transition hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
-              href={item.href}
-              key={item.href}
-            >
-              {item.label}
-              {item.isActive ? <span className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-ink" /> : null}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex min-w-0 items-center justify-end gap-5">
-          <button
-            aria-label={copy.actions.changeLanguage}
-            className="hidden h-12 items-center gap-2 rounded-full border border-line bg-surface/70 px-4 text-ink transition hover:border-ink/20 sm:flex"
-            onClick={cycleLocale}
-            type="button"
-          >
-            <Icon name="globe" size={20} />
-            <Icon name="chevronDown" size={14} />
-          </button>
-          <ButtonLink className="hidden h-[52px] whitespace-nowrap px-7 text-[13px] text-cream xl:inline-flex" href="/collections" size="md">
-            {copy.actions.startExploring}
-          </ButtonLink>
-        </div>
-      </div>
-
-      <nav className="flex gap-6 overflow-x-auto border-t border-line/60 px-5 py-3 text-sm font-semibold lg:hidden" aria-label="Mobile navigation">
-        {navItems.map((item) => (
-          <Link className="shrink-0 text-muted hover:text-ink" href={item.href} key={item.href}>
-            {item.label}
-          </Link>
-        ))}
+  return <header className="relative z-40">
+    <a className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-2 focus:z-50 focus:rounded focus:bg-ink focus:p-3 focus:text-cream" href="#main-content">{extra.skip}</a>
+    <div className="mx-auto flex min-h-[100px] max-w-[1380px] flex-wrap items-center justify-between gap-5 px-5 py-5 sm:px-8 lg:px-12">
+      <Link aria-label="Satoshi Dreams" href="/"><Logo /></Link>
+      <nav aria-label={extra.navigation} className="order-3 flex w-full gap-5 overflow-x-auto py-2 text-sm font-semibold lg:order-none lg:w-auto">
+        {links.map(item => <Link aria-current={active(item.href) ? "page" : undefined} className={active(item.href) ? "shrink-0 border-b-2 border-gold pb-2 text-ink" : "shrink-0 pb-2 text-muted hover:text-ink"} key={item.href} href={item.href}>{item.label}</Link>)}
       </nav>
-    </header>
-  );
+      <label className="flex items-center gap-2 text-sm font-semibold"><span className="sr-only">{extra.language}</span>
+        <select aria-label={extra.language} className="max-w-[150px] rounded-full border border-line bg-surface px-4 py-3 text-ink" value={locale} onChange={event => setLocale(event.target.value as Locale)}>
+          {locales.map(value => <option key={value} value={value}>{localeNames[value]}</option>)}
+        </select>
+      </label>
+    </div>
+  </header>;
 }

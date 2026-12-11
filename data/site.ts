@@ -1,8 +1,9 @@
+import { priceCopy } from "@/data/price-copy";
 import type { Locale, NavItem } from "@/types";
 
 export const defaultLocale: Locale = "en";
 
-export const siteUrl = "https://satoshi-dreams.vercel.app";
+export { siteUrl } from "@/lib/site-config";
 
 export const languageLabels: Record<Locale, string> = {
   en: "EN",
@@ -20,7 +21,7 @@ export const siteCopy = {
   en: {
     title: "Satoshi Dreams",
     description:
-      "A visual, satirical exploration of what Satoshi Nakamoto could buy with 1 million unmoved bitcoins.",
+      "A visual, satirical exploration of what Satoshi Nakamoto could buy with an imagined 1 million bitcoins.",
     nav: {
       explore: "explore",
       collections: "collections",
@@ -94,7 +95,7 @@ export const siteCopy = {
         "In 2008, Satoshi Nakamoto published a whitepaper that changed the world. Then, he disappeared.",
       paragraphs: [
         "But if he came back today? What would he buy? What would he build? What would he change?",
-        "Satoshi Dreams is an exercise of imagination. No financial data is real. Everything is entertainment. The only certainty is the power of an idea.",
+        priceCopy.en.about,
       ],
       whitepaper: "Read the Bitcoin whitepaper",
       metrics: [
@@ -110,10 +111,10 @@ export const siteCopy = {
       intro:
         "Every dream starts as a curated idea, becomes a visual card, and can be saved locally without accounts or friction.",
       steps: [
-        ["Items are curated", "Each dream starts as a lightweight local data entry with image, price, stats and a short narrative."],
-        ["Prices stay approximate", "BTC and USD values are intentionally directional. They support the joke and the visual comparison."],
-        ["Collections are local", "Saved dreams live in the browser with LocalStorage. No account, database or tracking is required."],
-        ["Pages are shareable", "Each item has a dedicated route and metadata designed for clean previews on social platforms."],
+        ["Choose a dream", "Explore illustrated jets, islands, artworks and improbable purchases. Open any item to see its story."],
+        ["Follow the Bitcoin quote", "Illustrative USD estimates are converted using the current BTC/USD quote. A dated fallback keeps the comparisons available offline."],
+        ["Keep your favorites", "Save dreams on this device without creating an account. Your favorites remain here when you come back."],
+        ["Share a little daydream", "Send an item or share your saved collection through a link. Friends can browse it and save their own favorites."],
       ],
       contributeTitle: "Contribute a new impossible purchase",
       contributeText:
@@ -123,7 +124,7 @@ export const siteCopy = {
   "pt-br": {
     title: "Satoshi Dreams",
     description:
-      "Uma exploração visual e satírica do que Satoshi Nakamoto poderia comprar com 1 milhão de bitcoins nunca movimentados.",
+      "Uma exploração visual e satírica do que Satoshi Nakamoto poderia comprar com 1 milhão de bitcoins imaginários.",
     nav: {
       explore: "explorar",
       collections: "coleções",
@@ -199,7 +200,7 @@ export const siteCopy = {
       paragraphs: [
         "Em 2008, Satoshi Nakamoto publicou um whitepaper que mudou a forma como pensamos sobre dinheiro, escassez e confiança. Depois, desapareceu.",
         "As moedas nunca movimentadas viraram parte da mitologia da internet. Este projeto faz uma pergunta propositalmente pouco séria: se esses bitcoins se movessem hoje, o que o mundo imaginaria?",
-        "Todo número é aproximado. Toda comparação é satírica. O assunto real é a escala de uma ideia.",
+        priceCopy["pt-br"].about,
       ],
       whitepaper: "Ler o whitepaper do Bitcoin",
       metrics: [
@@ -215,10 +216,10 @@ export const siteCopy = {
       intro:
         "Cada sonho começa como uma ideia curada, vira um card visual e pode ser salvo localmente sem conta ou fricção.",
       steps: [
-        ["Os itens são curados", "Cada sonho começa como uma entrada local leve com imagem, preço, estatísticas e uma narrativa curta."],
-        ["Os preços são aproximados", "Valores em BTC e USD são direcionais. Eles sustentam a piada e a comparação visual."],
-        ["As coleções são locais", "Sonhos salvos ficam no navegador com LocalStorage. Não há conta, banco ou rastreamento."],
-        ["As páginas são compartilháveis", "Cada item tem rota própria e metadata pensada para previews limpos em redes sociais."],
+        ["Escolha um sonho", "Explore jatos, ilhas, obras de arte e compras improváveis. Abra um item para conhecer sua história."],
+        ["Acompanhe a cotação", "As estimativas em dólar são convertidas pela cotação atual do Bitcoin. Uma cotação anterior, com data, mantém as comparações disponíveis sem conexão."],
+        ["Guarde seus favoritos", "Salve sonhos neste dispositivo sem criar uma conta. Seus favoritos continuam aqui quando você voltar."],
+        ["Compartilhe seus sonhos", "Envie um item ou sua coleção por um link. Quem receber pode explorar os sonhos e salvar os próprios favoritos."],
       ],
       contributeTitle: "Contribua com uma nova compra impossível",
       contributeText:
@@ -228,7 +229,7 @@ export const siteCopy = {
   es: {
     title: "Satoshi Dreams",
     description:
-      "Una exploración visual y satírica de lo que Satoshi Nakamoto podría comprar con 1 millón de bitcoins inmóviles.",
+      "Una exploración visual y satírica de lo que Satoshi Nakamoto podría comprar con 1 millón de bitcoins imaginarios.",
     nav: {
       explore: "explorar",
       collections: "colecciones",
@@ -304,7 +305,7 @@ export const siteCopy = {
       paragraphs: [
         "En 2008, Satoshi Nakamoto publicó un whitepaper que cambió cómo pensamos sobre dinero, escasez y confianza. Después desapareció.",
         "Las monedas intactas se volvieron parte de la mitología de internet. Este proyecto hace una pregunta deliberadamente poco seria: si esas monedas se movieran hoy, ¿qué imaginaría el mundo?",
-        "Cada número es aproximado. Cada comparación es satírica. El tema real es la escala de una idea.",
+        priceCopy.es.about,
       ],
       whitepaper: "Leer el whitepaper de Bitcoin",
       metrics: [
@@ -320,10 +321,10 @@ export const siteCopy = {
       intro:
         "Cada sueño empieza como una idea curada, se vuelve una tarjeta visual y puede guardarse localmente sin cuentas ni fricción.",
       steps: [
-        ["Los items son curados", "Cada sueño empieza como una entrada local ligera con imagen, precio, estadísticas y una narrativa corta."],
-        ["Los precios son aproximados", "Los valores en BTC y USD son direccionales. Sostienen la broma y la comparación visual."],
-        ["Las colecciones son locales", "Los sueños guardados viven en el navegador con LocalStorage. No hay cuenta, base de datos ni rastreo."],
-        ["Las páginas se pueden compartir", "Cada item tiene su propia ruta y metadata pensada para previews limpios en redes sociales."],
+        ["Elige un sueño", "Explora jets, islas, obras de arte y compras improbables. Abre un artículo para conocer su historia."],
+        ["Sigue la cotización", "Las estimaciones en dólares se convierten con la cotización actual de Bitcoin. Una cotización anterior, con fecha, mantiene las comparaciones sin conexión."],
+        ["Guarda tus favoritos", "Guarda sueños en este dispositivo sin crear una cuenta. Tus favoritos seguirán aquí cuando vuelvas."],
+        ["Comparte tus sueños", "Envía un artículo o tu colección mediante un enlace. Tus amigos pueden explorar los sueños y guardar sus favoritos."],
       ],
       contributeTitle: "Contribuye una nueva compra imposible",
       contributeText:

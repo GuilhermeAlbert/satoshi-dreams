@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/ui/components/localized-link";
 import { homeCategories } from "@/data/home";
 import { Container } from "@/ui/components/container";
 import { HomeVisual } from "../home-visual";

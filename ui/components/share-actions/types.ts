@@ -1,4 +1,5 @@
 export type ShareActionsProps = {
+  url?: string;
   copiedLabel: string;
   copyLabel: string;
   label: string;

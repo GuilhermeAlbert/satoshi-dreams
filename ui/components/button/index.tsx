@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/ui/components/localized-link";
 import { cx } from "@/lib/utils";
 import type { ButtonLinkProps, ButtonProps, ButtonSize, ButtonVariant } from "./types";
 

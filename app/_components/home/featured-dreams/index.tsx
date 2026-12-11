@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocalizedLink as Link } from "@/ui/components/localized-link";
 import { curatedCollections } from "@/data/home";
 import { ButtonLink } from "@/ui/components/button";
 import { Container } from "@/ui/components/container";
