@@ -144,6 +144,29 @@ button {
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+.budget-summary {
+  container-type: inline-size;
+}
+.budget-values > div {
+  min-width: 0;
+}
+.budget-summary:not(.compact) .budget-values {
+  grid-template-columns: minmax(0, 1fr);
+}
+.budget-summary:not(.compact) .budget-values > div {
+  text-align: left;
+}
+.budget-values p + p {
+  overflow-wrap: anywhere;
+}
+@container (min-width: 400px) {
+  .budget-summary:not(.compact) .budget-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .budget-summary:not(.compact) .budget-values > div:last-child {
+    text-align: right;
+  }
+}
 .bg-forest .budget-progress {
   background: #d8bc82;
 }
@@ -162,7 +185,7 @@ button {
   font-size: 11px;
 }
 .cart-launch .budget-summary p + p {
-  font-size: 15px;
+  font-size: clamp(11px, 4.6cqi, 15px);
   overflow-wrap: anywhere;
 }
 .cart-toast {
@@ -247,9 +270,6 @@ body:has(dialog[open]) {
   }
   .cart-launch > span:last-child {
     margin-top: 0;
-  }
-  .cart-launch .budget-summary p + p {
-    font-size: 15px;
   }
   .cart-dialog {
     margin: auto 0 0;
