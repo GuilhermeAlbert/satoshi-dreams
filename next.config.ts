@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD, PHASE_DEVELOPMENT_SERVER } from "next/constants";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { fetchBitcoinQuote } from "./lib/bitcoin-price";
 
@@ -17,7 +17,10 @@ async function prepareArtwork() {
   const social = new URL("./public/images/social/", import.meta.url);
   await mkdir(destination, { recursive: true });
   await mkdir(social, { recursive: true });
-  const names = ["chambord", "da-vinci", "ferrari", "gulfstream", "hero", "monaco", "necker", "pizza", "satoshi-about"];
+  const illustrations = (await readdir(source))
+    .filter((name) => name.startsWith("art-") && name.endsWith(".png"))
+    .map((name) => name.slice(0, -4));
+  const names = ["chambord", "da-vinci", "ferrari", "gulfstream", "hero", "monaco", "necker", "pizza", "satoshi-about", ...illustrations];
   for (const name of names) {
     await sharp(new URL(`${name}.png`, source).pathname).resize({ width: name === "hero" ? 1600 : 1200, withoutEnlargement: true }).webp({ quality: 82 }).toFile(new URL(`${name}.webp`, destination).pathname);
   }
