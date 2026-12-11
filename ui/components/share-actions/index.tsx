@@ -6,7 +6,7 @@ import { useLanguage } from "@/app/_components/language-provider";
 import { experienceCopy } from "@/data/experience";
 import type { ShareActionsProps } from "./types";
 
-export function ShareActions({ copiedLabel, copyLabel, label, shareLabel, sharedLabel, text, title, url }: ShareActionsProps) {
+export function ShareActions({ copiedLabel, copyLabel, label, shareLabel, sharedLabel, text, title, url, nativeShare = true }: ShareActionsProps) {
   const { locale } = useLanguage();
   const extra = experienceCopy[locale];
   const [status, setStatus] = useState<"idle" | "copied" | "shared" | "error">("idle");
@@ -36,7 +36,7 @@ export function ShareActions({ copiedLabel, copyLabel, label, shareLabel, shared
   return <div>
     <div className="flex flex-wrap items-center gap-3"><span className="w-full text-sm font-bold sm:w-auto">{label}</span>
       <button aria-label={copyLabel} className={buttonClass} type="button" onClick={copy}><Icon name="link" size={20} /></button>
-      <button aria-label={shareLabel} className={buttonClass} type="button" onClick={share}><Icon name="share" size={20} /></button>
+      {nativeShare && <button aria-label={shareLabel} className={buttonClass} type="button" onClick={share}><Icon name="share" size={20} /></button>}
       <button aria-label={`${shareLabel}: X`} className={buttonClass} type="button" onClick={() => social("twitter")}><Icon name="twitter" size={20} /></button>
       <button aria-label={`${shareLabel}: WhatsApp`} className={buttonClass} type="button" onClick={() => social("whatsapp")}><Icon name="whatsapp" size={20} /></button>
       <span className="text-xs font-bold text-gold" role="status">{status === "copied" ? copiedLabel : status === "shared" ? sharedLabel : ""}</span>

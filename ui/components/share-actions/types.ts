@@ -7,4 +7,5 @@ export type ShareActionsProps = {
   sharedLabel: string;
   text: string;
   title: string;
+  nativeShare?: boolean;
 };
