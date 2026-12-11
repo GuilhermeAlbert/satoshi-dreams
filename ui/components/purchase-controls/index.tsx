@@ -75,7 +75,7 @@ export function PurchaseControls({
           onClick={() => challenge.add(slug)}
         >
           <Icon name="plus" size={17} />
-          {more ? text.add : text.exceeded}
+          {more ? text.add : text.insufficient}
         </button>
       )}
       {!more && missing > 0 && (

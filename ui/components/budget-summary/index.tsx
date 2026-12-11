@@ -11,19 +11,25 @@ export function BudgetSummary({ compact = false }: { compact?: boolean }) {
   const percent = Math.min(100, Math.max(0, challenge.percent));
   return (
     <div className={compact ? "budget-summary compact" : "budget-summary"}>
-      <div className="flex flex-wrap justify-between gap-x-5 gap-y-3">
+      <div className="grid grid-cols-2 gap-4">
         <div>
-          <p className="text-xs font-semibold opacity-75">{text.spent}</p>
-          <p className="mt-1 text-xl font-extrabold tabular-nums sm:text-2xl">
-            {formatBtc(challenge.spentBtc, locale)}
+          <p className="text-xs font-semibold opacity-75">
+            {text.spent} <span className="text-[10px]">BTC</span>
+          </p>
+          <p className="mt-1 text-base font-extrabold tabular-nums sm:text-xl">
+            {formatBtc(challenge.spentBtc, locale).replace(/ BTC$/, "")}
           </p>
         </div>
         <div className="text-right">
           <p className="text-xs font-semibold opacity-75">
-            {challenge.remainingSats < 0 ? text.exceeded : text.remaining}
+            {challenge.remainingSats < 0 ? text.exceeded : text.remaining}{" "}
+            <span className="text-[10px]">BTC</span>
           </p>
-          <p className="mt-1 text-xl font-extrabold tabular-nums sm:text-2xl">
-            {formatBtc(Math.abs(challenge.remainingBtc), locale)}
+          <p className="mt-1 text-base font-extrabold tabular-nums sm:text-xl">
+            {formatBtc(Math.abs(challenge.remainingBtc), locale).replace(
+              / BTC$/,
+              "",
+            )}
           </p>
         </div>
       </div>

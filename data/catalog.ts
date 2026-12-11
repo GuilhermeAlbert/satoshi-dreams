@@ -30,92 +30,95 @@ export const coverImage = assetPath("/images/optimized/cover.png");
 export const categories: Category[] = [
   {
     id: "luxury",
-    image: images.gulfstream,
-    itemCount: 24,
+    image: assetPath("/images/webp/gulfstream.webp"),
+    itemCount: 4,
     title: {
-      en: "Luxury & Lifestyle",
-      "pt-br": "Luxo & Estilo de Vida",
-      es: "Lujo & Estilo de Vida",
+      en: "Luxury",
+      "pt-br": "Luxo",
+      es: "Lujo",
     },
     description: {
-      en: "Jets, cars, mansions and everything money can buy when restraint leaves the room.",
-      "pt-br": "Jatos, carros, mansões e tudo que o dinheiro compra quando a moderação sai da sala.",
-      es: "Jets, autos, mansiones y todo lo que el dinero compra cuando la moderación se va.",
+      en: "Private jets, sports cars and a yacht to go with the island.",
+      "pt-br":
+        "Jatos particulares, carros esportivos e um iate para acompanhar a ilha.",
+      es: "Jets privados, deportivos y un yate para acompañar la isla.",
     },
   },
   {
     id: "territories",
-    image: images.necker,
-    itemCount: 18,
+    image: assetPath("/images/webp/necker.webp"),
+    itemCount: 2,
     title: {
-      en: "Places & Territories",
-      "pt-br": "Lugares & Territórios",
-      es: "Lugares & Territorios",
+      en: "Islands & countries",
+      "pt-br": "Ilhas e países",
+      es: "Islas y países",
     },
     description: {
-      en: "Private islands, microstates, castles and the strange romance of owning a map.",
-      "pt-br": "Ilhas privadas, microestados, castelos e o romance estranho de possuir um mapa.",
-      es: "Islas privadas, microestados, castillos y el extraño romance de poseer un mapa.",
+      en: "Choose a private island or put a whole country on the list.",
+      "pt-br":
+        "Escolha uma ilha particular ou coloque um país inteiro na lista.",
+      es: "Elige una isla privada o añade un país entero a la lista.",
     },
   },
   {
     id: "art",
-    image: images.daVinci,
-    itemCount: 20,
+    image: assetPath("/images/webp/da-vinci.webp"),
+    itemCount: 2,
     title: {
-      en: "Art & Culture",
-      "pt-br": "Arte & Cultura",
-      es: "Arte & Cultura",
+      en: "Art & castles",
+      "pt-br": "Arte e castelos",
+      es: "Arte y castillos",
     },
     description: {
-      en: "Paintings, collections and trophies that make museums nervous.",
-      "pt-br": "Pinturas, coleções e troféus que deixam museus nervosos.",
-      es: "Pinturas, colecciones y trofeos que ponen nerviosos a los museos.",
+      en: "Da Vinci's collection and a French castle to put it in.",
+      "pt-br":
+        "A coleção de Da Vinci e um castelo francês para guardar as obras.",
+      es: "La colección de Da Vinci y un castillo francés para guardar las obras.",
     },
   },
   {
     id: "technology",
-    image: images.hero,
-    itemCount: 16,
+    image: assetPath("/images/webp/hero.webp"),
+    itemCount: 3,
     title: {
-      en: "Technology & Future",
-      "pt-br": "Tecnologia & Futuro",
-      es: "Tecnología & Futuro",
+      en: "Bitcoin & tech",
+      "pt-br": "Bitcoin e tecnologia",
+      es: "Bitcoin y tecnología",
     },
     description: {
-      en: "Rockets, satellites, GPUs and the very expensive edge of tomorrow.",
-      "pt-br": "Foguetes, satélites, GPUs e a fronteira caríssima do amanhã.",
-      es: "Cohetes, satélites, GPUs y la frontera carísima del mañana.",
+      en: "Hardware wallets, a Bitcoin node and Falcon 9 launches.",
+      "pt-br": "Carteiras de hardware, um nó Bitcoin e lançamentos Falcon 9.",
+      es: "Carteras físicas, un nodo Bitcoin y lanzamientos Falcon 9.",
     },
   },
   {
     id: "sports",
-    image: images.monaco,
-    itemCount: 15,
+    image: assetPath("/images/webp/monaco.webp"),
+    itemCount: 1,
     title: {
-      en: "Sports & Power",
-      "pt-br": "Esportes & Poder",
-      es: "Deportes & Poder",
+      en: "Sports",
+      "pt-br": "Esportes",
+      es: "Deportes",
     },
     description: {
-      en: "Clubs, leagues, stadiums and the spectacle economy.",
-      "pt-br": "Clubes, ligas, estádios e a economia do espetáculo.",
-      es: "Clubes, ligas, estadios y la economía del espectáculo.",
+      en: "A stadium for your imaginary football season.",
+      "pt-br": "Um estádio para sua temporada imaginária de futebol.",
+      es: "Un estadio para tu temporada imaginaria de fútbol.",
     },
   },
   {
     id: "absurd",
-    image: images.pizza,
-    itemCount: 17,
+    image: assetPath("/images/webp/pizza.webp"),
+    itemCount: 3,
     title: {
-      en: "Beautifully Absurd",
-      "pt-br": "Absurdos Incríveis",
-      es: "Absurdos Increíbles",
+      en: "Food & oddities",
+      "pt-br": "Comida e absurdos",
+      es: "Comida y absurdos",
     },
     description: {
-      en: "Pizza, dinosaurs, trophies and ideas that almost sound real.",
-      "pt-br": "Pizzas, dinossauros, troféus e ideias que quase parecem reais.",
-      es: "Pizzas, dinosaurios, trofeos e ideas que casi parecen reales.",
+      en: "Order a coffee, a pizza or a billion pizzas.",
+      "pt-br": "Peça um café, uma pizza ou um bilhão de pizzas.",
+      es: "Pide un café, una pizza o mil millones de pizzas.",
     },
   },
 ];
@@ -124,12 +127,13 @@ export const dreamItems: DreamItem[] = [
   {
     slug: "gulfstream-g650er",
     category: "luxury",
-    image: images.gulfstream,
+    image: assetPath("/images/webp/gulfstream.webp"),
     priceBtc: 19000,
     priceUsd: 1387000000,
     alt: {
       en: "Illustrated Gulfstream G650ER parked with a soft editorial backdrop",
-      "pt-br": "Ilustração de um Gulfstream G650ER estacionado com fundo editorial suave",
+      "pt-br":
+        "Ilustração de um Gulfstream G650ER estacionado com fundo editorial suave",
       es: "Ilustración de un Gulfstream G650ER estacionado con fondo editorial suave",
     },
     name: {
@@ -143,55 +147,73 @@ export const dreamItems: DreamItem[] = [
       es: "aviación privada",
     },
     shortDescription: {
-      en: "The executive jet that turns 18 hours of flight into 18 hours of good life.",
-      "pt-br": "O jato executivo que transforma 18 horas de voo em 18 horas de vida boa.",
-      es: "El jet ejecutivo que convierte 18 horas de vuelo en 18 horas de buena vida.",
+      en: "A private jet for trips on your own schedule.",
+      "pt-br": "Um jato particular para viajar no seu horário.",
+      es: "Un jet privado para viajar a tu horario.",
     },
     description: {
-      en: "Speed, privacy and a cabin built for the kind of silence that makes distance feel optional.",
-      "pt-br": "Velocidade, privacidade e uma cabine feita para o tipo de silêncio que transforma distância em detalhe.",
-      es: "Velocidad, privacidad y una cabina hecha para ese silencio que convierte la distancia en un detalle.",
+      en: "Choose the destination and keep the cabin to yourself. Add more jets if one is not enough for your imaginary fleet.",
+      "pt-br":
+        "Escolha o destino e viaje numa cabine só sua. Se um jato não bastar, acrescente outros à sua frota imaginária.",
+      es: "Elige el destino y viaja en una cabina para ti. Si un jet no basta, añade otros a tu flota imaginaria.",
     },
     stats: [
       {
-        label: { en: "max speed", "pt-br": "velocidade máxima", es: "velocidad máxima" },
+        label: {
+          en: "max speed",
+          "pt-br": "velocidade máxima",
+          es: "velocidad máxima",
+        },
         value: "0,925 Mach",
       },
       {
-        label: { en: "range", "pt-br": "alcance", es: "alcance" },
+        label: {
+          en: "range",
+          "pt-br": "alcance",
+          es: "alcance",
+        },
         value: "12,964 km",
       },
       {
-        label: { en: "capacity", "pt-br": "capacidade", es: "capacidad" },
+        label: {
+          en: "capacity",
+          "pt-br": "capacidade",
+          es: "capacidad",
+        },
         value: "up to 19 passengers",
       },
       {
-        label: { en: "year", "pt-br": "ano", es: "año" },
+        label: {
+          en: "year",
+          "pt-br": "ano",
+          es: "año",
+        },
         value: "2024",
       },
     ],
     trivia: [
       {
-        en: "At this price, Satoshi could collect an entire private fleet and still keep dreaming.",
-        "pt-br": "Nesse preço, Satoshi poderia montar uma frota privada inteira e continuar sonhando.",
-        es: "A este precio, Satoshi podría reunir una flota privada entera y seguir soñando.",
+        en: "Each unit in the cart adds another jet to the collection.",
+        "pt-br": "Cada unidade no carrinho acrescenta outro jato à coleção.",
+        es: "Cada unidad del carrito añade otro jet a la colección.",
       },
       {
-        en: "A jet like this is less about arrival and more about making the map feel smaller.",
-        "pt-br": "Um jato assim é menos sobre chegar e mais sobre fazer o mapa parecer menor.",
-        es: "Un jet así trata menos de llegar y más de hacer que el mapa parezca más pequeño.",
+        en: "You still have to decide who gets a window seat.",
+        "pt-br": "Você ainda vai precisar decidir quem fica na janela.",
+        es: "Todavía tendrás que decidir quién se sienta junto a la ventanilla.",
       },
     ],
   },
   {
     slug: "monaco",
     category: "territories",
-    image: images.monaco,
-    priceBtc: 4_200_000,
+    image: assetPath("/images/webp/monaco.webp"),
+    priceBtc: 4200000,
     priceUsd: 306600000000,
     alt: {
       en: "Illustrated Monaco coastline with yachts, mountains and historic buildings",
-      "pt-br": "Ilustração da costa de Mônaco com iates, montanhas e edifícios históricos",
+      "pt-br":
+        "Ilustração da costa de Mônaco com iates, montanhas e edifícios históricos",
       es: "Ilustración de la costa de Mónaco con yates, montañas y edificios históricos",
     },
     name: {
@@ -200,55 +222,67 @@ export const dreamItems: DreamItem[] = [
       es: "Mónaco",
     },
     eyebrow: {
-      en: "microstate energy",
-      "pt-br": "energia de microestado",
-      es: "energía de microestado",
+      en: "a whole country",
+      "pt-br": "um país inteiro",
+      es: "un país entero",
     },
     shortDescription: {
-      en: "The world's second-smallest country. Now, yours.",
-      "pt-br": "O segundo menor país do mundo. Agora, o seu.",
-      es: "El segundo país más pequeño del mundo. Ahora, tuyo.",
+      en: "The world's second-smallest country made the shopping list.",
+      "pt-br": "O segundo menor país do mundo entrou na lista de compras.",
+      es: "El segundo país más pequeño del mundo entró en la lista de compras.",
     },
     description: {
-      en: "A coastline-sized flex with yachts, casinos, a Formula 1 circuit and the logistics of accidentally buying a government.",
-      "pt-br": "Um flex do tamanho de uma costa, com iates, cassinos, Fórmula 1 e a logística de comprar um governo sem querer.",
-      es: "Un flex del tamaño de una costa, con yates, casinos, Fórmula 1 y la logística de comprar un gobierno sin querer.",
+      en: "The imaginary purchase includes the coastline, casinos and Formula 1 circuit. The paperwork would come along too.",
+      "pt-br":
+        "A compra imaginária inclui a costa, os cassinos e o circuito de Fórmula 1. A burocracia também viria junto.",
+      es: "La compra imaginaria incluye la costa, los casinos y el circuito de Fórmula 1. La burocracia también vendría incluida.",
     },
     stats: [
       {
-        label: { en: "area", "pt-br": "área", es: "área" },
+        label: {
+          en: "area",
+          "pt-br": "área",
+          es: "área",
+        },
         value: "2.02 km²",
       },
       {
-        label: { en: "population", "pt-br": "população", es: "población" },
+        label: {
+          en: "population",
+          "pt-br": "população",
+          es: "población",
+        },
         value: "38,000",
       },
       {
-        label: { en: "language", "pt-br": "idioma", es: "idioma" },
+        label: {
+          en: "language",
+          "pt-br": "idioma",
+          es: "idioma",
+        },
         value: "French",
       },
       {
-        label: { en: "budget issue", "pt-br": "problema", es: "problema" },
+        label: {
+          en: "budget issue",
+          "pt-br": "problema",
+          es: "problema",
+        },
         value: "> 1M BTC",
       },
     ],
     trivia: [
       {
-        en: "This one exceeds the mythical 1 million BTC pile, which is exactly why it belongs here.",
-        "pt-br": "Este passa da pilha mítica de 1 milhão de BTC, que é exatamente por isso que ele pertence aqui.",
-        es: "Este supera la pila mítica de 1 millón de BTC, precisamente por eso pertenece aquí.",
-      },
-      {
-        en: "The disclaimer has to work very hard on this page.",
-        "pt-br": "O disclaimer precisa trabalhar pesado nesta página.",
-        es: "El disclaimer tiene que trabajar mucho en esta página.",
+        en: "This estimate is part of the game. Monaco is not for sale.",
+        "pt-br": "Esta estimativa faz parte do jogo. Mônaco não está à venda.",
+        es: "Esta estimación forma parte del juego. Mónaco no está en venta.",
       },
     ],
   },
   {
     slug: "necker-island",
     category: "territories",
-    image: images.necker,
+    image: assetPath("/images/webp/necker.webp"),
     priceBtc: 78000,
     priceUsd: 5694000000,
     alt: {
@@ -267,50 +301,69 @@ export const dreamItems: DreamItem[] = [
       es: "isla privada",
     },
     shortDescription: {
-      en: "A private island for when a country feels administratively heavy.",
-      "pt-br": "Uma ilha privada para quando um país parece administrativamente pesado.",
-      es: "Una isla privada para cuando un país parece administrativamente pesado.",
+      en: "A private island with room for a much smaller guest list.",
+      "pt-br":
+        "Uma ilha particular com espaço para uma lista de convidados bem menor.",
+      es: "Una isla privada con espacio para una lista de invitados mucho más corta.",
     },
     description: {
-      en: "A palm-tree answer to the question: what if the block reward bought room service and a horizon?",
-      "pt-br": "Uma resposta com palmeiras para a pergunta: e se o block reward comprasse serviço de quarto e horizonte?",
-      es: "Una respuesta con palmeras a la pregunta: ¿y si la recompensa de bloque comprara servicio a la habitación y horizonte?",
+      en: "Palm trees, clear water and plenty of privacy. Your next problem is deciding who gets an invitation.",
+      "pt-br":
+        "Uma ilha particular com palmeiras, água clara e bastante privacidade. O próximo problema é decidir quem vai receber um convite.",
+      es: "Una isla privada con palmeras, agua clara y mucha privacidad. El siguiente problema es decidir quién recibe una invitación.",
     },
     stats: [
       {
-        label: { en: "vibe", "pt-br": "clima", es: "ambiente" },
+        label: {
+          en: "vibe",
+          "pt-br": "clima",
+          es: "ambiente",
+        },
         value: "off-grid",
       },
       {
-        label: { en: "category", "pt-br": "categoria", es: "categoría" },
+        label: {
+          en: "category",
+          "pt-br": "categoria",
+          es: "categoría",
+        },
         value: "territory",
       },
       {
-        label: { en: "privacy", "pt-br": "privacidade", es: "privacidad" },
+        label: {
+          en: "privacy",
+          "pt-br": "privacidade",
+          es: "privacidad",
+        },
         value: "high",
       },
       {
-        label: { en: "satoshi share", "pt-br": "fatia satoshi", es: "parte satoshi" },
+        label: {
+          en: "satoshi share",
+          "pt-br": "fatia satoshi",
+          es: "parte satoshi",
+        },
         value: "7.8%",
       },
     ],
     trivia: [
       {
-        en: "It is the rare purchase where the shipping address becomes the product.",
-        "pt-br": "É a compra rara em que o endereço de entrega vira o produto.",
-        es: "Es la compra rara en la que la dirección de envío se vuelve el producto.",
+        en: "For once, the delivery address is the purchase.",
+        "pt-br": "Desta vez, o endereço de entrega é a própria compra.",
+        es: "Esta vez, la dirección de entrega es la propia compra.",
       },
     ],
   },
   {
     slug: "chateau-de-chambord",
     category: "art",
-    image: images.chambord,
+    image: assetPath("/images/webp/chambord.webp"),
     priceBtc: 6370,
     priceUsd: 465010000,
     alt: {
       en: "Illustrated French castle with green roofs and formal grounds",
-      "pt-br": "Ilustração de castelo francês com telhados verdes e jardins formais",
+      "pt-br":
+        "Ilustração de castelo francês com telhados verdes e jardins formais",
       es: "Ilustración de castillo francés con techos verdes y jardines formales",
     },
     name: {
@@ -319,9 +372,9 @@ export const dreamItems: DreamItem[] = [
       es: "Castillo de Chambord",
     },
     eyebrow: {
-      en: "castle logic",
-      "pt-br": "lógica de castelo",
-      es: "lógica de castillo",
+      en: "a French castle",
+      "pt-br": "um castelo francês",
+      es: "un castillo francés",
     },
     shortDescription: {
       en: "A Renaissance castle for the maximalist who refuses another minimalist loft.",
@@ -329,45 +382,64 @@ export const dreamItems: DreamItem[] = [
       es: "Un castillo renacentista para quien se cansó del loft minimalista.",
     },
     description: {
-      en: "A historical flex with staircases, symmetry and enough rooms to lose a hardware wallet forever.",
-      "pt-br": "Um flex histórico com escadarias, simetria e quartos suficientes para perder uma hardware wallet para sempre.",
-      es: "Un flex histórico con escaleras, simetría y habitaciones suficientes para perder una hardware wallet para siempre.",
+      en: "The castle has hundreds of rooms. There is plenty of space to lose a hardware wallet and forget which room you left it in.",
+      "pt-br":
+        "O castelo tem centenas de salas. Dá para perder sua carteira de hardware e esquecer em qual delas deixou.",
+      es: "El castillo tiene cientos de salas. Hay espacio para perder la cartera física y olvidar en cuál la dejaste.",
     },
     stats: [
       {
-        label: { en: "rooms", "pt-br": "salas", es: "salas" },
+        label: {
+          en: "rooms",
+          "pt-br": "salas",
+          es: "salas",
+        },
         value: "400+",
       },
       {
-        label: { en: "chimneys", "pt-br": "chaminés", es: "chimeneas" },
+        label: {
+          en: "chimneys",
+          "pt-br": "chaminés",
+          es: "chimeneas",
+        },
         value: "282",
       },
       {
-        label: { en: "category", "pt-br": "categoria", es: "categoría" },
+        label: {
+          en: "category",
+          "pt-br": "categoria",
+          es: "categoría",
+        },
         value: "heritage",
       },
       {
-        label: { en: "satoshi share", "pt-br": "fatia satoshi", es: "parte satoshi" },
+        label: {
+          en: "satoshi share",
+          "pt-br": "fatia satoshi",
+          es: "parte satoshi",
+        },
         value: "0.6%",
       },
     ],
     trivia: [
       {
-        en: "The cold-storage jokes write themselves.",
-        "pt-br": "As piadas de cold storage se escrevem sozinhas.",
-        es: "Los chistes de cold storage se escriben solos.",
+        en: "A castle full of rooms will not help you remember where you left the keys.",
+        "pt-br":
+          "Um castelo cheio de salas não vai ajudar você a lembrar onde deixou as chaves.",
+        es: "Un castillo lleno de salas no te ayudará a recordar dónde dejaste las llaves.",
       },
     ],
   },
   {
     slug: "da-vinci-masterpieces",
     category: "art",
-    image: images.daVinci,
+    image: assetPath("/images/webp/da-vinci.webp"),
     priceBtc: 6800,
     priceUsd: 496400000,
     alt: {
       en: "Illustrated framed Renaissance painting in a warm gallery setting",
-      "pt-br": "Ilustração de pintura renascentista emoldurada em ambiente de galeria",
+      "pt-br":
+        "Ilustração de pintura renascentista emoldurada em ambiente de galeria",
       es: "Ilustración de pintura renacentista enmarcada en una galería cálida",
     },
     name: {
@@ -376,50 +448,68 @@ export const dreamItems: DreamItem[] = [
       es: "Obras de Da Vinci",
     },
     eyebrow: {
-      en: "museum anxiety",
-      "pt-br": "ansiedade de museu",
-      es: "ansiedad de museo",
+      en: "Renaissance art",
+      "pt-br": "arte renascentista",
+      es: "arte renacentista",
     },
     shortDescription: {
-      en: "A cultural purchase that turns a private wallet into a public debate.",
-      "pt-br": "Uma compra cultural que transforma carteira privada em debate público.",
-      es: "Una compra cultural que transforma una cartera privada en debate público.",
+      en: "Da Vinci's works, all in one cart.",
+      "pt-br": "As obras de Da Vinci, todas no mesmo carrinho.",
+      es: "Las obras de Da Vinci, todas en el mismo carrito.",
     },
     description: {
-      en: "The most elegant way to make every art historian ask whether Bitcoin was a mistake or a performance piece.",
-      "pt-br": "A forma mais elegante de fazer historiadores de arte perguntarem se Bitcoin foi um erro ou uma performance.",
-      es: "La forma más elegante de hacer que historiadores del arte pregunten si Bitcoin fue un error o una performance.",
+      en: "The cart accepts Da Vinci's collection. Convincing the museums to hand over the works would be another matter.",
+      "pt-br":
+        "O carrinho aceita a coleção de Da Vinci. Convencer os museus a entregar as obras seria outra história.",
+      es: "El carrito acepta la colección de Da Vinci. Convencer a los museos de entregar las obras sería otra historia.",
     },
     stats: [
       {
-        label: { en: "mood", "pt-br": "clima", es: "tono" },
+        label: {
+          en: "mood",
+          "pt-br": "clima",
+          es: "tono",
+        },
         value: "museum-grade",
       },
       {
-        label: { en: "category", "pt-br": "categoria", es: "categoría" },
+        label: {
+          en: "category",
+          "pt-br": "categoria",
+          es: "categoría",
+        },
         value: "art",
       },
       {
-        label: { en: "framing", "pt-br": "moldura", es: "marco" },
+        label: {
+          en: "framing",
+          "pt-br": "moldura",
+          es: "marco",
+        },
         value: "gold",
       },
       {
-        label: { en: "satoshi share", "pt-br": "fatia satoshi", es: "parte satoshi" },
+        label: {
+          en: "satoshi share",
+          "pt-br": "fatia satoshi",
+          es: "parte satoshi",
+        },
         value: "0.7%",
       },
     ],
     trivia: [
       {
-        en: "A painting is a surprisingly low-latency store of vibes.",
-        "pt-br": "Uma pintura é uma reserva de vibes com latência surpreendentemente baixa.",
-        es: "Una pintura es una reserva de vibes con latencia sorprendentemente baja.",
+        en: "You would need somewhere to put the collection. The castle is in the same catalog.",
+        "pt-br":
+          "Você precisaria de espaço para as obras. O castelo está no mesmo catálogo.",
+        es: "Necesitarías espacio para las obras. El castillo está en el mismo catálogo.",
       },
     ],
   },
   {
     slug: "ferrari-collection",
     category: "luxury",
-    image: images.ferrari,
+    image: assetPath("/images/webp/ferrari.webp"),
     priceBtc: 4780,
     priceUsd: 348940000,
     alt: {
@@ -433,55 +523,73 @@ export const dreamItems: DreamItem[] = [
       es: "Colección de 100 Ferraris",
     },
     eyebrow: {
-      en: "garage theory",
-      "pt-br": "teoria de garagem",
-      es: "teoría de garaje",
+      en: "100 cars per purchase",
+      "pt-br": "100 carros por compra",
+      es: "100 coches por compra",
     },
     shortDescription: {
-      en: "A car collection large enough to make valet parking a governance problem.",
-      "pt-br": "Uma coleção grande o bastante para transformar manobrista em problema de governança.",
-      es: "Una colección tan grande que convierte el valet parking en un problema de gobernanza.",
+      en: "A hundred Ferraris. Good luck finding the right key.",
+      "pt-br": "Cem Ferraris. Boa sorte escolhendo a chave certa.",
+      es: "Cien Ferraris. Suerte encontrando la llave correcta.",
     },
     description: {
-      en: "A hundred beautiful machines, one impossible maintenance calendar, and a treasury department made entirely of keys.",
-      "pt-br": "Cem máquinas bonitas, um calendário impossível de manutenção e um tesouro feito só de chaves.",
-      es: "Cien máquinas hermosas, un calendario imposible de mantenimiento y una tesorería hecha de llaves.",
+      en: "Each purchase adds a fictional set of 100 Ferraris. Buy two sets and the collection has 200 cars.",
+      "pt-br":
+        "Cada compra acrescenta um lote imaginário de 100 Ferraris. Compre dois lotes e a coleção terá 200 carros.",
+      es: "Cada compra añade un lote imaginario de 100 Ferraris. Compra dos lotes y la colección tendrá 200 coches.",
     },
     stats: [
       {
-        label: { en: "units", "pt-br": "unidades", es: "unidades" },
+        label: {
+          en: "units",
+          "pt-br": "unidades",
+          es: "unidades",
+        },
         value: "100",
       },
       {
-        label: { en: "noise", "pt-br": "barulho", es: "ruido" },
+        label: {
+          en: "noise",
+          "pt-br": "barulho",
+          es: "ruido",
+        },
         value: "high",
       },
       {
-        label: { en: "category", "pt-br": "categoria", es: "categoría" },
+        label: {
+          en: "category",
+          "pt-br": "categoria",
+          es: "categoría",
+        },
         value: "cars",
       },
       {
-        label: { en: "satoshi share", "pt-br": "fatia satoshi", es: "parte satoshi" },
+        label: {
+          en: "satoshi share",
+          "pt-br": "fatia satoshi",
+          es: "parte satoshi",
+        },
         value: "0.5%",
       },
     ],
     trivia: [
       {
-        en: "A garage this large deserves its own consensus mechanism.",
-        "pt-br": "Uma garagem desse tamanho merece seu próprio mecanismo de consenso.",
-        es: "Un garaje de este tamaño merece su propio mecanismo de consenso.",
+        en: "Tyres, insurance and servicing are left to your imagination.",
+        "pt-br": "Pneus, seguro e revisão ficam por conta da sua imaginação.",
+        es: "Neumáticos, seguro y revisiones quedan a tu imaginación.",
       },
     ],
   },
   {
     slug: "falcon-9-launches",
     category: "technology",
-    image: images.hero,
+    image: assetPath("/images/webp/hero.webp"),
     priceBtc: 1950,
     priceUsd: 142350000,
     alt: {
       en: "Illustrated Satoshi scene with aircraft, yacht, castle and a speculative future atmosphere",
-      "pt-br": "Cena ilustrada de Satoshi com avião, iate, castelo e atmosfera de futuro especulativo",
+      "pt-br":
+        "Cena ilustrada de Satoshi com avião, iate, castelo e atmosfera de futuro especulativo",
       es: "Escena ilustrada de Satoshi con avión, yate, castillo y atmósfera de futuro especulativo",
     },
     name: {
@@ -496,29 +604,47 @@ export const dreamItems: DreamItem[] = [
     },
     shortDescription: {
       en: "Because sometimes the shopping cart needs a launch window.",
-      "pt-br": "Porque às vezes o carrinho de compras precisa de janela de lançamento.",
+      "pt-br":
+        "Porque às vezes o carrinho de compras precisa de janela de lançamento.",
       es: "Porque a veces el carrito de compras necesita una ventana de lanzamiento.",
     },
     description: {
-      en: "An aerospace-sized thought experiment for anyone who thinks a moon bag should be taken literally.",
-      "pt-br": "Um experimento mental aeroespacial para quem acha que moon bag deveria ser literal.",
-      es: "Un experimento mental aeroespacial para quien cree que moon bag debería ser literal.",
+      en: "An imaginary package of Falcon 9 launches. Each unit in the cart represents the package described on this page.",
+      "pt-br":
+        "Um pacote imaginário de lançamentos Falcon 9. Cada unidade no carrinho representa o pacote descrito nesta página.",
+      es: "Un paquete imaginario de lanzamientos Falcon 9. Cada unidad del carrito representa el paquete descrito en esta página.",
     },
     stats: [
       {
-        label: { en: "estimated launches", "pt-br": "lançamentos estimados", es: "lanzamientos estimados" },
+        label: {
+          en: "estimated launches",
+          "pt-br": "lançamentos estimados",
+          es: "lanzamientos estimados",
+        },
         value: "512",
       },
       {
-        label: { en: "destination", "pt-br": "destino", es: "destino" },
+        label: {
+          en: "destination",
+          "pt-br": "destino",
+          es: "destino",
+        },
         value: "orbit",
       },
       {
-        label: { en: "category", "pt-br": "categoria", es: "categoría" },
+        label: {
+          en: "category",
+          "pt-br": "categoria",
+          es: "categoría",
+        },
         value: "future",
       },
       {
-        label: { en: "satoshi share", "pt-br": "fatia satoshi", es: "parte satoshi" },
+        label: {
+          en: "satoshi share",
+          "pt-br": "fatia satoshi",
+          es: "parte satoshi",
+        },
         value: "0.2%",
       },
     ],
@@ -533,7 +659,7 @@ export const dreamItems: DreamItem[] = [
   {
     slug: "one-billion-pizzas",
     category: "absurd",
-    image: images.pizza,
+    image: assetPath("/images/webp/pizza.webp"),
     priceBtc: 300000,
     priceUsd: 21900000000,
     alt: {
@@ -552,38 +678,55 @@ export const dreamItems: DreamItem[] = [
       es: "folclore bitcoin",
     },
     shortDescription: {
-      en: "The ancient Bitcoin joke, scaled until it needs global logistics.",
-      "pt-br": "A piada ancestral do Bitcoin, escalada até exigir logística global.",
-      es: "El chiste ancestral de Bitcoin, escalado hasta exigir logística global.",
+      en: "A billion pizzas. Delivery might take a while.",
+      "pt-br": "Um bilhão de pizzas. A entrega pode demorar um pouco.",
+      es: "Mil millones de pizzas. La entrega puede tardar un poco.",
     },
     description: {
-      en: "A tribute to Bitcoin Pizza Day and to the idea that every monetary revolution eventually becomes lunch.",
-      "pt-br": "Uma homenagem ao Bitcoin Pizza Day e à ideia de que toda revolução monetária eventualmente vira almoço.",
-      es: "Un homenaje al Bitcoin Pizza Day y a la idea de que toda revolución monetaria eventualmente se vuelve almuerzo.",
+      en: "The Bitcoin Pizza Day reference got a larger order. Each unit in the cart adds a billion pizzas.",
+      "pt-br":
+        "A referência ao Bitcoin Pizza Day ganhou volume. Cada unidade no carrinho acrescenta um bilhão de pizzas.",
+      es: "La referencia al Bitcoin Pizza Day creció en cantidad. Cada unidad del carrito añade mil millones de pizzas.",
     },
     stats: [
       {
-        label: { en: "slices", "pt-br": "fatias", es: "porciones" },
+        label: {
+          en: "slices",
+          "pt-br": "fatias",
+          es: "porciones",
+        },
         value: "8B",
       },
       {
-        label: { en: "delivery", "pt-br": "entrega", es: "entrega" },
+        label: {
+          en: "delivery",
+          "pt-br": "entrega",
+          es: "entrega",
+        },
         value: "impossible",
       },
       {
-        label: { en: "category", "pt-br": "categoria", es: "categoría" },
+        label: {
+          en: "category",
+          "pt-br": "categoria",
+          es: "categoría",
+        },
         value: "absurd",
       },
       {
-        label: { en: "satoshi share", "pt-br": "fatia satoshi", es: "parte satoshi" },
+        label: {
+          en: "satoshi share",
+          "pt-br": "fatia satoshi",
+          es: "parte satoshi",
+        },
         value: "30%",
       },
     ],
     trivia: [
       {
-        en: "This is the most expensive way to explain 2010 to a dinner table.",
-        "pt-br": "É a forma mais cara de explicar 2010 em uma mesa de jantar.",
-        es: "Es la forma más cara de explicar 2010 en una cena.",
+        en: "Check how much room is left in the fridge before ordering.",
+        "pt-br": "Confira quanto espaço sobrou na geladeira antes de pedir.",
+        es: "Revisa cuánto espacio queda en la nevera antes de pedir.",
       },
     ],
   },
@@ -620,7 +763,10 @@ export const fortuneScale = {
   ],
 } as const;
 
-export function localizeItem(item: DreamItem, locale: Locale): LocalizedDreamItem {
+export function localizeItem(
+  item: DreamItem,
+  locale: Locale,
+): LocalizedDreamItem {
   return {
     ...item,
     alt: item.alt[locale],
@@ -636,11 +782,15 @@ export function localizeItem(item: DreamItem, locale: Locale): LocalizedDreamIte
   };
 }
 
-export function localizeCategory(category: Category, locale: Locale): LocalizedCategory {
+export function localizeCategory(
+  category: Category,
+  locale: Locale,
+): LocalizedCategory {
   return {
     ...category,
     description: category.description[locale],
-    itemCount: dreamItems.filter((item) => item.category === category.id).length,
+    itemCount: dreamItems.filter((item) => item.category === category.id)
+      .length,
     title: category.title[locale],
   };
 }
@@ -663,16 +813,24 @@ export function getRelatedItems(slug: string, locale: Locale) {
 
   if (explicitRelated) {
     return explicitRelated
-      .map((relatedSlug) => dreamItems.find((item) => item.slug === relatedSlug))
+      .map((relatedSlug) =>
+        dreamItems.find((item) => item.slug === relatedSlug),
+      )
       .filter((item): item is DreamItem => Boolean(item))
       .map((item) => localizeItem(item, locale));
   }
 
   const current = dreamItems.find((item) => item.slug === slug);
   const sameCategory = current
-    ? dreamItems.filter((item) => item.category === current.category && item.slug !== slug)
+    ? dreamItems.filter(
+        (item) => item.category === current.category && item.slug !== slug,
+      )
     : [];
-  const fallback = dreamItems.filter((item) => item.slug !== slug && item.category !== current?.category);
+  const fallback = dreamItems.filter(
+    (item) => item.slug !== slug && item.category !== current?.category,
+  );
 
-  return [...sameCategory, ...fallback].slice(0, 5).map((item) => localizeItem(item, locale));
+  return [...sameCategory, ...fallback]
+    .slice(0, 5)
+    .map((item) => localizeItem(item, locale));
 }

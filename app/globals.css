@@ -36,7 +36,7 @@
 html {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   min-width: 320px;
   overflow-x: hidden;
   scroll-behavior: smooth;
@@ -52,7 +52,7 @@ body {
     ),
     var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
 }

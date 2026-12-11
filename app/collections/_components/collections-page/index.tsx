@@ -313,7 +313,10 @@ export function CollectionsPage() {
             </label>
           </div>
           <p className="mt-6 text-xs text-muted" role="status">
-            {filtered.length} {experienceCopy[locale].count}
+            {filtered.length}{" "}
+            {filtered.length === 1
+              ? experienceCopy[locale].count.slice(0, -1)
+              : experienceCopy[locale].count}
           </p>
           {filtered.length ? (
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

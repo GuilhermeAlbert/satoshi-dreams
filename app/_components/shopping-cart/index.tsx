@@ -62,7 +62,7 @@ export function ShoppingCart() {
     ) : null;
   return (
     <>
-      {c.state.items.length > 0 && (
+      {(c.state.items.length > 0 || c.notice?.removed) && (
         <div className="cart-dock">
           {!c.open && c.notice && (
             <div className="cart-toast rounded-2xl border border-line bg-surface p-4 text-ink shadow-card">

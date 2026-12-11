@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dreamItems, getLocalizedItems, getLocalizedCategories } from '../data/catalog.ts';
-import { formatUsd, getFortuneShare } from '../lib/utils.ts';
+import { formatUsd, getFortuneShare, formatPercent } from '../lib/utils.ts';
 
 test('every fictional USD estimate uses the same 73000 USD reference per BTC', () => {
   for (const item of dreamItems) assert.ok(Math.abs(item.priceUsd - item.priceBtc * 73000) < 0.001, item.slug);
@@ -24,4 +24,9 @@ test('USD formatting retains small amounts and Portuguese billion plurals', () =
 
 test('fortune proportions retain purchases that exceed the entire budget', () => {
   assert.equal(getFortuneShare(4200000), 420);
+});
+
+test("small purchases are never presented as spending zero percent", () => {
+  assert.match(formatPercent(0.00000001, "en"), /^< /);
+  assert.match(formatPercent(0.00000001, "pt-br"), /0,000001/);
 });

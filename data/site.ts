@@ -1,36 +1,29 @@
-import { challengeCopy } from "@/data/challenge-copy";
-import { priceCopy } from "@/data/price-copy";
 import type { Locale, NavItem } from "@/types";
-
 export const defaultLocale: Locale = "en";
-
 export { siteUrl } from "@/lib/site-config";
-
 export const languageLabels: Record<Locale, string> = {
   en: "EN",
   "pt-br": "PT",
   es: "ES",
 };
-
 export const localeNames: Record<Locale, string> = {
   en: "English",
   "pt-br": "Português",
   es: "Español",
 };
-
 export const siteCopy = {
   en: {
     title: "Satoshi Dreams",
     description:
-      "A visual, satirical exploration of what Satoshi Nakamoto could buy with an imagined 1 million bitcoins.",
+      "Try to spend an imaginary million BTC on jets, islands, art and a billion pizzas. Build your collection and share the result.",
     nav: {
       explore: "explore",
-      collections: "collections",
+      collections: "catalog",
       about: "about",
       howItWorks: "how it works",
     },
     actions: {
-      startExploring: "start exploring",
+      startExploring: "View catalog",
       viewAll: "view all",
       viewDetails: "view details",
       addToCollection: "add to collection",
@@ -48,86 +41,107 @@ export const siteCopy = {
       approximately: "approximately",
       localCollection: "local collection",
       searchPlaceholder: "Search jets, islands, art, rockets...",
-      allCategories: "all collections",
+      allCategories: "All categories",
       savedOnly: "saved locally",
-      noResults: "No dreams matched this search.",
-      savedEmpty: "Your local collection is empty for now.",
-      fortuneShare: "of the mythical 1,000,000 BTC stack",
+      noResults: "No items found. Try another search or clear the filters.",
+      savedEmpty: "Your collection is empty.",
+      fortuneShare: "of your million-BTC budget",
       items: "items",
     },
     home: {
-      eyebrow: "1,000,000 BTC. Endless possibilities.",
-      title: challengeCopy["en"].hero,
-      subtitle: "Explore what 1 million bitcoins could buy.",
-      signature: "Imagination. Bitcoin. Infinite possibilities.",
+      eyebrow: "The 1,000,000 BTC spending challenge",
+      title: "One million bitcoin. Spend it all.",
+      subtitle:
+        "Choose jets, islands or pizzas. Add them to your collection and try to bring the balance down to zero.",
+      signature:
+        "Choose jets, islands or pizzas. Add them to your collection and try to bring the balance down to zero.",
       metrics: [
-        ["1,000,000 BTC", "Infinite possibilities"],
-        ["Anything", "from anywhere"],
-        ["Save, collect", "and dream"],
+        ["1,000,000 BTC", "imaginary budget"],
+        ["15", "purchases in the catalog"],
+        ["3", "languages"],
       ],
-      featureTitle: "Organized dreams",
-      featureText: "Thematic explorations to help you get lost in possibilities.",
+      featureTitle: "Jets, islands and the rest",
+      featureText:
+        "Every purchase comes out of the same million BTC. You can buy more than one of each.",
       categoriesTitle: "Explore by category",
-      highlightsTitle: "Curated collections",
+      highlightsTitle: "Jets, islands and the rest",
       scaleTitle: "To get an idea...",
       scaleText:
-        "With 1 million BTC, Satoshi could buy all of this — and still have more.",
+        "Every purchase comes out of the same million BTC. You can buy more than one of each.",
       communityTitle: "What the community is exploring",
-      closingTitle: "The possibilities are infinite. So is your imagination.",
+      closingTitle: "Pick your next purchase.",
     },
     collections: {
       eyebrow: "collections",
-      title: challengeCopy["en"].catalog,
+      title: "Choose your next purchase.",
       subtitle:
-        "Browse themed collections and save the purchases that feel most absurd, elegant or historically strange.",
+        "Every purchase comes out of the same million BTC. You can buy more than one of each.",
       cta: "how collections work",
-      browserTitle: "All available dreams",
+      browserTitle: "All dreams",
     },
     item: {
       statsTitle: "key statistics",
       triviaTitle: "small absurdities",
-      relatedTitle: "What else can you get with 1,000,000 BTC?",
+      relatedTitle: "Other purchases for your collection",
       shareText: "See this Satoshi Dreams item",
     },
     about: {
       eyebrow: "about satoshi",
-      title: "Who is Satoshi? Maybe no one knows.",
+      title: "Satoshi's imaginary wallet.",
       intro:
-        "In 2008, Satoshi Nakamoto published a whitepaper that changed the world. Then, he disappeared.",
+        "Satoshi Nakamoto published the Bitcoin whitepaper in 2008. Their identity remains unknown.",
       paragraphs: [
-        "But if he came back today? What would he buy? What would he build? What would he change?",
-        priceCopy.en.about,
+        "This game gives you an imaginary million BTC to spend. Choose your purchases and see how much is left.",
+        "The Bitcoin quote comes from Coinbase. Item prices are estimates for this game, and the purchases are fictional.",
       ],
       whitepaper: "Read the Bitcoin whitepaper",
       metrics: [
-        ["1,000,000 BTC", "attributed to Satoshi"],
-        ["0", "confirmed movements"],
-        ["2008", "whitepaper published"],
-        ["infinite", "possible jokes"],
+        ["1,000,000 BTC", "our imaginary budget"],
+        ["21 million BTC", "Bitcoin's supply limit"],
+        ["Unknown", "Satoshi's identity"],
+        ["2008", "the original whitepaper"],
       ],
     },
     how: {
       eyebrow: "how it works",
-      title: challengeCopy["en"].methodTitle,
-      intro: challengeCopy["en"].methodIntro,
-      steps: challengeCopy["en"].steps,
-      contributeTitle: "Contribute a new impossible purchase",
+      title: "Try to spend a million BTC.",
+      intro:
+        "Add purchases to your collection, choose quantities and follow the remaining balance.",
+      steps: [
+        [
+          "Choose your purchases",
+          "Add dreams from the catalog. Buy one or several and change quantities in your shopping bag.",
+        ],
+        [
+          "Keep a steady quote",
+          "The first purchase fixes the current BTC/USD quote for your attempt. Offline, we use the last available quote and show its date. Updating is your choice.",
+        ],
+        [
+          "Work down the balance",
+          "Every purchase comes out of the same million BTC. Filter by what you can afford and add smaller purchases to get closer to zero.",
+        ],
+        [
+          "Share your result",
+          "Your progress stays in this browser. Share a link or download a result card. Friends can continue with your quantities and quote.",
+        ],
+      ],
+      contributeTitle: "Suggest another purchase",
       contributeText:
-        "Add a data entry, include a polished image, keep the tone playful, and open a pull request with sources or context for the estimate.",
+        "Suggest an item on GitHub, or send a pull request with an illustration, translations and a source for the price estimate.",
     },
   },
   "pt-br": {
     title: "Satoshi Dreams",
     description:
-      "Uma exploração visual e satírica do que Satoshi Nakamoto poderia comprar com 1 milhão de bitcoins imaginários.",
+      "Tente gastar um milhão de BTC imaginários com jatos, ilhas, arte e um bilhão de pizzas. Monte sua coleção e compartilhe o resultado.",
     nav: {
       explore: "explorar",
-      collections: "coleções",
+      collections: "catálogo",
       about: "sobre",
       howItWorks: "como funciona",
     },
     actions: {
-      startExploring: "começar a explorar",
+      startExploring: "Ver catálogo",
       viewAll: "ver todas",
       viewDetails: "ver detalhes",
       addToCollection: "adicionar à coleção",
@@ -145,88 +159,108 @@ export const siteCopy = {
       approximately: "aproximadamente",
       localCollection: "coleção local",
       searchPlaceholder: "Busque jatos, ilhas, arte, foguetes...",
-      allCategories: "todas as coleções",
+      allCategories: "Todas as categorias",
       savedOnly: "salvos localmente",
-      noResults: "Nenhum sonho corresponde a essa busca.",
-      savedEmpty: "Sua coleção local ainda está vazia.",
-      fortuneShare: "da pilha mítica de 1.000.000 BTC",
+      noResults:
+        "Nenhum item encontrado. Tente outra busca ou limpe os filtros.",
+      savedEmpty: "Sua coleção está vazia.",
+      fortuneShare: "do seu orçamento de um milhão de BTC",
       items: "itens",
     },
     home: {
-      eyebrow: "1.000.000 BTC. Infinitas possibilidades.",
-      title: challengeCopy["pt-br"].hero,
-      subtitle: "Explore o que 1 milhão de bitcoins poderia comprar.",
-      signature: "Imaginação. Bitcoin. Infinitas possibilidades.",
+      eyebrow: "O desafio de gastar 1.000.000 BTC",
+      title: "Um milhão de bitcoins. Gaste tudo.",
+      subtitle:
+        "Escolha jatos, ilhas ou pizzas. Adicione à coleção e tente zerar o saldo.",
+      signature:
+        "Escolha jatos, ilhas ou pizzas. Adicione à coleção e tente zerar o saldo.",
       metrics: [
-        ["1.000.000 BTC", "Infinitas possibilidades"],
-        ["Qualquer coisa", "de qualquer lugar"],
-        ["Salve, colecione", "e sonhe"],
+        ["1.000.000 BTC", "orçamento imaginário"],
+        ["15", "compras no catálogo"],
+        ["3", "idiomas"],
       ],
-      featureTitle: "O que 1.000.000 BTC pode comprar",
+      featureTitle: "Jatos, ilhas e outras compras",
       featureText:
-        "Explorações temáticas para você se perder nas possibilidades.",
+        "Cada compra sai do mesmo milhão de BTC. Você pode repetir os itens.",
       categoriesTitle: "Explore por categoria",
-      highlightsTitle: "Possibilidades em destaque",
+      highlightsTitle: "Jatos, ilhas e outras compras",
       scaleTitle: "Para ter uma ideia...",
       scaleText:
-        "Os números são aproximados, divertidos e narrativos. O ponto não é valuation. O ponto é escala.",
+        "Cada compra sai do mesmo milhão de BTC. Você pode repetir os itens.",
       communityTitle: "O que a comunidade está explorando",
-      closingTitle: "As possibilidades são infinitas. A imaginação também.",
+      closingTitle: "Escolha a próxima compra.",
     },
     collections: {
       eyebrow: "coleções",
-      title: challengeCopy["pt-br"].catalog,
+      title: "Escolha sua próxima compra.",
       subtitle:
-        "Navegue por coleções temáticas e salve compras absurdas, elegantes ou historicamente estranhas.",
+        "Cada compra sai do mesmo milhão de BTC. Você pode repetir os itens.",
       cta: "como funcionam as coleções",
-      browserTitle: "Todos os sonhos disponíveis",
+      browserTitle: "Todos os sonhos",
     },
     item: {
       statsTitle: "estatísticas",
       triviaTitle: "pequenas absurdidades",
-      relatedTitle: "Mais coisas que Satoshi poderia considerar",
+      relatedTitle: "Outras compras para a coleção",
       shareText: "Veja este item no Satoshi Dreams",
     },
     about: {
       eyebrow: "sobre satoshi",
-      title: "Um sonho. Um protocolo. Um futuro.",
+      title: "A carteira imaginária de Satoshi.",
       intro:
-        "Satoshi Dreams usa a lenda do criador do Bitcoin como lente cultural, não como conselho financeiro.",
+        "Satoshi Nakamoto publicou o whitepaper do Bitcoin em 2008. Sua identidade continua desconhecida.",
       paragraphs: [
-        "Em 2008, Satoshi Nakamoto publicou um whitepaper que mudou a forma como pensamos sobre dinheiro, escassez e confiança. Depois, desapareceu.",
-        "As moedas nunca movimentadas viraram parte da mitologia da internet. Este projeto faz uma pergunta propositalmente pouco séria: se esses bitcoins se movessem hoje, o que o mundo imaginaria?",
-        priceCopy["pt-br"].about,
+        "Neste jogo, você recebe um milhão de BTC imaginários para gastar. Escolha suas compras e veja quanto ainda sobra.",
+        "A cotação do Bitcoin vem da Coinbase. Os preços dos itens são estimativas para o jogo, e as compras são fictícias.",
       ],
       whitepaper: "Ler o whitepaper do Bitcoin",
       metrics: [
-        ["1.000.000 BTC", "atribuídos a Satoshi"],
-        ["0", "movimentos confirmados"],
-        ["2008", "whitepaper publicado"],
-        ["infinitas", "piadas possíveis"],
+        ["1.000.000 BTC", "nosso orçamento imaginário"],
+        ["21 milhões de BTC", "limite de emissão do Bitcoin"],
+        ["Desconhecida", "a identidade de Satoshi"],
+        ["2008", "o whitepaper original"],
       ],
     },
     how: {
       eyebrow: "como funciona",
-      title: challengeCopy["pt-br"].methodTitle,
-      intro: challengeCopy["pt-br"].methodIntro,
-      steps: challengeCopy["pt-br"].steps,
-      contributeTitle: "Contribua com uma nova compra impossível",
+      title: "Tente gastar um milhão de BTC.",
+      intro:
+        "Adicione compras à coleção, escolha as quantidades e acompanhe o saldo restante.",
+      steps: [
+        [
+          "Escolha suas compras",
+          "Adicione sonhos do catálogo. Compre uma ou várias unidades e ajuste as quantidades no carrinho.",
+        ],
+        [
+          "Mantenha a cotação estável",
+          "A primeira compra fixa a cotação BTC/USD da tentativa. Sem conexão, usamos a última disponível e mostramos a data. Você decide quando atualizar.",
+        ],
+        [
+          "Use o saldo que sobrar",
+          "Todas as compras saem do mesmo milhão de BTC. Filtre pelo que cabe no saldo e use compras menores para chegar mais perto de zero.",
+        ],
+        [
+          "Compartilhe o resultado",
+          "Seu progresso fica neste navegador. Compartilhe um link ou baixe o cartão do resultado. Amigos podem continuar com suas quantidades e cotação.",
+        ],
+      ],
+      contributeTitle: "Sugira outra compra",
       contributeText:
-        "Adicione uma entrada de dados, inclua uma imagem bem acabada, mantenha o tom divertido e abra um pull request com fontes ou contexto da estimativa.",
+        "Sugira um item no GitHub ou envie um pull request com ilustração, traduções e uma referência para a estimativa de preço.",
     },
   },
   es: {
     title: "Satoshi Dreams",
     description:
-      "Una exploración visual y satírica de lo que Satoshi Nakamoto podría comprar con 1 millón de bitcoins imaginarios.",
+      "Intenta gastar un millón de BTC imaginarios en jets, islas, arte y mil millones de pizzas. Crea tu colección y comparte el resultado.",
     nav: {
       explore: "explorar",
-      collections: "colecciones",
+      collections: "catálogo",
       about: "sobre",
       howItWorks: "cómo funciona",
     },
     actions: {
-      startExploring: "empezar a explorar",
+      startExploring: "Ver catálogo",
       viewAll: "ver todas",
       viewDetails: "ver detalles",
       addToCollection: "añadir a la colección",
@@ -244,74 +278,94 @@ export const siteCopy = {
       approximately: "aproximadamente",
       localCollection: "colección local",
       searchPlaceholder: "Busca jets, islas, arte, cohetes...",
-      allCategories: "todas las colecciones",
+      allCategories: "Todas las categorías",
       savedOnly: "guardados localmente",
-      noResults: "Ningún sueño coincide con esta búsqueda.",
-      savedEmpty: "Tu colección local aún está vacía.",
-      fortuneShare: "de la pila mítica de 1.000.000 BTC",
+      noResults:
+        "No se encontraron artículos. Prueba otra búsqueda o borra los filtros.",
+      savedEmpty: "Tu colección está vacía.",
+      fortuneShare: "de tu presupuesto de un millón de BTC",
       items: "items",
     },
     home: {
-      eyebrow: "1.000.000 BTC. Posibilidades infinitas.",
-      title: challengeCopy["es"].hero,
-      subtitle: "Explora lo que 1 millón de bitcoins podría comprar.",
-      signature: "Imaginación. Bitcoin. Posibilidades infinitas.",
+      eyebrow: "El desafío de gastar 1.000.000 BTC",
+      title: "Un millón de bitcoins. Gástalo todo.",
+      subtitle:
+        "Elige jets, islas o pizzas. Añádelos a tu colección e intenta dejar el saldo en cero.",
+      signature:
+        "Elige jets, islas o pizzas. Añádelos a tu colección e intenta dejar el saldo en cero.",
       metrics: [
-        ["1.000.000 BTC", "Posibilidades infinitas"],
-        ["Cualquier cosa", "desde cualquier lugar"],
-        ["Guarda, colecciona", "y sueña"],
+        ["1.000.000 BTC", "presupuesto imaginario"],
+        ["15", "compras en el catálogo"],
+        ["3", "idiomas"],
       ],
-      featureTitle: "Lo que 1.000.000 BTC podría comprar",
+      featureTitle: "Jets, islas y otras compras",
       featureText:
-        "Explora algunos de los sueños más absurdos que cabrían en la cartera de Satoshi.",
+        "Cada compra sale del mismo millón de BTC. Puedes repetir los artículos.",
       categoriesTitle: "Explora por categoría",
-      highlightsTitle: "Posibilidades destacadas",
+      highlightsTitle: "Jets, islas y otras compras",
       scaleTitle: "Para ponerlo en perspectiva...",
       scaleText:
-        "Los números son aproximados, lúdicos y narrativos. El punto no es la valoración. El punto es la escala.",
+        "Cada compra sale del mismo millón de BTC. Puedes repetir los artículos.",
       communityTitle: "Lo que la comunidad está explorando",
-      closingTitle: "Las posibilidades son infinitas. La imaginación también.",
+      closingTitle: "Elige la próxima compra.",
     },
     collections: {
       eyebrow: "colecciones",
-      title: challengeCopy["es"].catalog,
+      title: "Elige tu próxima compra.",
       subtitle:
-        "Navega por colecciones temáticas y guarda las compras más absurdas, elegantes o históricamente extrañas.",
+        "Cada compra sale del mismo millón de BTC. Puedes repetir los artículos.",
       cta: "cómo funcionan las colecciones",
-      browserTitle: "Todos los sueños disponibles",
+      browserTitle: "Todos los sueños",
     },
     item: {
       statsTitle: "estadísticas",
       triviaTitle: "pequeños absurdos",
-      relatedTitle: "Más cosas que Satoshi podría considerar",
+      relatedTitle: "Otras compras para tu colección",
       shareText: "Mira este item en Satoshi Dreams",
     },
     about: {
       eyebrow: "sobre satoshi",
-      title: "Un sueño. Un protocolo. Un futuro.",
+      title: "La cartera imaginaria de Satoshi.",
       intro:
-        "Satoshi Dreams usa la leyenda del creador de Bitcoin como lente cultural, no como consejo financiero.",
+        "Satoshi Nakamoto publicó el whitepaper de Bitcoin en 2008. Su identidad sigue siendo desconocida.",
       paragraphs: [
-        "En 2008, Satoshi Nakamoto publicó un whitepaper que cambió cómo pensamos sobre dinero, escasez y confianza. Después desapareció.",
-        "Las monedas intactas se volvieron parte de la mitología de internet. Este proyecto hace una pregunta deliberadamente poco seria: si esas monedas se movieran hoy, ¿qué imaginaría el mundo?",
-        priceCopy.es.about,
+        "Este juego te da un millón de BTC imaginarios para gastar. Elige tus compras y mira cuánto queda.",
+        "La cotización de Bitcoin viene de Coinbase. Los precios son estimaciones para el juego y las compras son ficticias.",
       ],
       whitepaper: "Leer el whitepaper de Bitcoin",
       metrics: [
-        ["1.000.000 BTC", "atribuidos a Satoshi"],
-        ["0", "movimientos confirmados"],
-        ["2008", "whitepaper publicado"],
-        ["infinitas", "bromas posibles"],
+        ["1.000.000 BTC", "nuestro presupuesto imaginario"],
+        ["21 millones de BTC", "límite de emisión de Bitcoin"],
+        ["Desconocida", "la identidad de Satoshi"],
+        ["2008", "el whitepaper original"],
       ],
     },
     how: {
       eyebrow: "cómo funciona",
-      title: challengeCopy["es"].methodTitle,
-      intro: challengeCopy["es"].methodIntro,
-      steps: challengeCopy["es"].steps,
-      contributeTitle: "Contribuye una nueva compra imposible",
+      title: "Intenta gastar un millón de BTC.",
+      intro:
+        "Añade compras a tu colección, elige las cantidades y sigue el saldo restante.",
+      steps: [
+        [
+          "Elige tus compras",
+          "Añade sueños del catálogo. Compra una o varias unidades y ajusta las cantidades en el carrito.",
+        ],
+        [
+          "Mantén la cotización estable",
+          "La primera compra fija la cotización BTC/USD del intento. Sin conexión, usamos la última disponible con su fecha. Tú decides cuándo actualizar.",
+        ],
+        [
+          "Aprovecha el saldo",
+          "Todas las compras salen del mismo millón de BTC. Filtra por lo que puedes pagar y añade compras pequeñas para acercarte a cero.",
+        ],
+        [
+          "Comparte el resultado",
+          "Tu progreso se queda en este navegador. Comparte un enlace o descarga una tarjeta. Tus amigos pueden continuar con tus cantidades y cotización.",
+        ],
+      ],
+      contributeTitle: "Propón otra compra",
       contributeText:
-        "Añade una entrada de datos, incluye una imagen pulida, conserva el tono lúdico y abre un pull request con fuentes o contexto para la estimación.",
+        "Propón un artículo en GitHub o envía un pull request con una ilustración, traducciones y una referencia para el precio estimado.",
     },
   },
 } as const;

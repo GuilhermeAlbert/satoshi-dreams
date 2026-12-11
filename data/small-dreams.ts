@@ -26,7 +26,14 @@ function purchase(
     image: assetPath(image),
     name,
     alt: name,
-    eyebrow: pleasure,
+    eyebrow:
+      category === "absurd"
+        ? pleasure
+        : category === "technology"
+          ? tr("Bitcoin", "Bitcoin", "Bitcoin")
+          : category === "sports"
+            ? tr("football", "futebol", "fútbol")
+            : tr("luxury", "luxo", "lujo"),
     shortDescription: description,
     description,
     stats: [
@@ -56,9 +63,9 @@ export const smallDreams: DreamItem[] = [
     "/images/essentials/coffee.svg",
     tr("One good coffee", "Um bom café", "Un buen café"),
     tr(
-      "Even an imaginary billionaire needs a coffee break. One cup, no private barista included.",
-      "Até um bilionário imaginário precisa de uma pausa para o café. Uma xícara, sem barista particular incluído.",
-      "Hasta un multimillonario imaginario necesita una pausa para el café. Una taza, sin barista privado.",
+      "One cup of coffee. Add another if you still have a long shopping list.",
+      "Uma xícara de café. Acrescente outra se a lista de compras ainda estiver longa.",
+      "Una taza de café. Añade otra si la lista de compras todavía es larga.",
     ),
   ),
   purchase(
@@ -80,9 +87,9 @@ export const smallDreams: DreamItem[] = [
     "/images/essentials/wallet.svg",
     tr("Hardware wallet", "Carteira física", "Cartera física"),
     tr(
-      "A small device for a very large imaginary fortune. One hardware wallet per purchase.",
-      "Um aparelho pequeno para uma fortuna imaginária enorme. Uma carteira física por compra.",
-      "Un dispositivo pequeño para una fortuna imaginaria enorme. Una cartera física por compra.",
+      "One hardware wallet to keep your private keys offline.",
+      "Uma carteira de hardware para manter suas chaves privadas fora da internet.",
+      "Una cartera física para mantener tus claves privadas fuera de internet.",
     ),
   ),
   purchase(
@@ -120,9 +127,9 @@ export const smallDreams: DreamItem[] = [
     "/images/essentials/yacht.svg",
     tr("An ocean yacht", "Um iate para o oceano", "Un yate para el océano"),
     tr(
-      "One yacht for days when the island feels too crowded. Crew and fuel are separate daydreams.",
-      "Um iate para os dias em que a ilha parecer cheia demais. Tripulação e combustível são outros sonhos.",
-      "Un yate para los días en que la isla parezca demasiado llena. Tripulación y combustible son otros sueños.",
+      "A yacht to go with the island. This estimate covers the boat; crew and fuel are separate.",
+      "Um iate para acompanhar a ilha. A estimativa cobre a embarcação; tripulação e combustível ficam por fora.",
+      "Un yate para acompañar la isla. La estimación cubre el barco; tripulación y combustible van aparte.",
     ),
   ),
   purchase(

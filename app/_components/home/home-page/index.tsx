@@ -1,6 +1,7 @@
 "use client";
 import { getLocalizedCategories, getLocalizedItems } from "@/data/catalog";
 import { getItemDetailMeta } from "@/data/item-detail";
+import { experienceCopy } from "@/data/experience";
 import { challengeCopy } from "@/data/challenge-copy";
 import { Container } from "@/ui/components/container";
 import { DreamCard } from "@/ui/components/dream-card";
@@ -45,11 +46,9 @@ export function HomePage() {
                   </span>
                   <span className="mt-1 block text-[10px] text-muted">
                     {category.itemCount}{" "}
-                    {locale === "en"
-                      ? "dreams"
-                      : locale === "pt-br"
-                        ? "sonhos"
-                        : "sueños"}
+                    {category.itemCount === 1
+                      ? experienceCopy[locale].count.slice(0, -1)
+                      : experienceCopy[locale].count}
                   </span>
                 </span>
               </Link>
