@@ -14,12 +14,12 @@ import { statValueCopy } from "./stat-values";
 const images = {
   chambord: assetPath("/images/webp/chambord.webp"),
   daVinci: assetPath("/images/webp/da-vinci.webp"),
-  ferrari: assetPath("/images/webp/ferrari.webp"),
+  ferrari: assetPath("/images/webp/art-ferrari-collection.webp"),
   gulfstream: assetPath("/images/webp/gulfstream.webp"),
   hero: assetPath("/images/webp/hero.webp"),
-  monaco: assetPath("/images/webp/monaco.webp"),
-  necker: assetPath("/images/webp/necker.webp"),
-  pizza: assetPath("/images/webp/pizza.webp"),
+  monaco: assetPath("/images/webp/art-monaco.webp"),
+  necker: assetPath("/images/webp/art-necker.webp"),
+  pizza: assetPath("/images/webp/art-billion-pizzas.webp"),
   satoshiAbout: assetPath("/images/webp/satoshi-about.webp"),
 } as const;
 
@@ -46,7 +46,7 @@ export const categories: Category[] = [
   },
   {
     id: "territories",
-    image: assetPath("/images/webp/necker.webp"),
+    image: assetPath("/images/webp/art-necker.webp"),
     itemCount: 2,
     title: {
       en: "Islands & countries",
@@ -78,7 +78,7 @@ export const categories: Category[] = [
   },
   {
     id: "technology",
-    image: assetPath("/images/webp/hero.webp"),
+    image: assetPath("/images/webp/art-falcon-9.webp"),
     itemCount: 3,
     title: {
       en: "Bitcoin & tech",
@@ -93,7 +93,7 @@ export const categories: Category[] = [
   },
   {
     id: "sports",
-    image: assetPath("/images/webp/monaco.webp"),
+    image: assetPath("/images/webp/art-football-stadium.webp"),
     itemCount: 1,
     title: {
       en: "Sports",
@@ -108,7 +108,7 @@ export const categories: Category[] = [
   },
   {
     id: "absurd",
-    image: assetPath("/images/webp/pizza.webp"),
+    image: assetPath("/images/webp/art-billion-pizzas.webp"),
     itemCount: 3,
     title: {
       en: "Food & oddities",
@@ -207,7 +207,7 @@ export const dreamItems: DreamItem[] = [
   {
     slug: "monaco",
     category: "territories",
-    image: assetPath("/images/webp/monaco.webp"),
+    image: assetPath("/images/webp/art-monaco.webp"),
     priceBtc: 4200000,
     priceUsd: 306600000000,
     alt: {
@@ -282,7 +282,7 @@ export const dreamItems: DreamItem[] = [
   {
     slug: "necker-island",
     category: "territories",
-    image: assetPath("/images/webp/necker.webp"),
+    image: assetPath("/images/webp/art-necker.webp"),
     priceBtc: 78000,
     priceUsd: 5694000000,
     alt: {
@@ -509,13 +509,13 @@ export const dreamItems: DreamItem[] = [
   {
     slug: "ferrari-collection",
     category: "luxury",
-    image: assetPath("/images/webp/ferrari.webp"),
+    image: assetPath("/images/webp/art-ferrari-collection.webp"),
     priceBtc: 4780,
     priceUsd: 348940000,
     alt: {
-      en: "Illustrated white supercar in a refined editorial scene",
-      "pt-br": "Ilustração de supercarro branco em cena editorial refinada",
-      es: "Ilustración de superauto blanco en una escena editorial refinada",
+      en: "Painted collection of red and ivory Ferrari sports cars",
+      "pt-br": "Coleção de Ferraris vermelhas e marfim em uma ilustração pintada",
+      es: "Colección de deportivos Ferrari rojos y marfil en una ilustración pintada",
     },
     name: {
       en: "100 Ferrari Collection",
@@ -583,14 +583,14 @@ export const dreamItems: DreamItem[] = [
   {
     slug: "falcon-9-launches",
     category: "technology",
-    image: assetPath("/images/webp/hero.webp"),
+    image: assetPath("/images/webp/art-falcon-9.webp"),
     priceBtc: 1950,
     priceUsd: 142350000,
     alt: {
-      en: "Illustrated Satoshi scene with aircraft, yacht, castle and a speculative future atmosphere",
+      en: "Painted Falcon 9 rocket lifting off above soft smoke",
       "pt-br":
-        "Cena ilustrada de Satoshi com avião, iate, castelo e atmosfera de futuro especulativo",
-      es: "Escena ilustrada de Satoshi con avión, yate, castillo y atmósfera de futuro especulativo",
+        "Foguete Falcon 9 decolando sobre uma nuvem de fumaça, em uma ilustração pintada",
+      es: "Cohete Falcon 9 despegando sobre una nube de humo, en una ilustración pintada",
     },
     name: {
       en: "Falcon 9 Launches",
@@ -659,13 +659,13 @@ export const dreamItems: DreamItem[] = [
   {
     slug: "one-billion-pizzas",
     category: "absurd",
-    image: assetPath("/images/webp/pizza.webp"),
+    image: assetPath("/images/webp/art-billion-pizzas.webp"),
     priceBtc: 300000,
     priceUsd: 21900000000,
     alt: {
-      en: "Illustrated slice of pizza with a clean editorial background",
-      "pt-br": "Ilustração de fatia de pizza com fundo editorial limpo",
-      es: "Ilustración de una porción de pizza con fondo editorial limpio",
+      en: "Painted rows of pizzas in open cream-colored delivery boxes",
+      "pt-br": "Várias pizzas em caixas de entrega abertas, em uma ilustração pintada",
+      es: "Varias pizzas en cajas de entrega abiertas, en una ilustración pintada",
     },
     name: {
       en: "1 billion pizzas",

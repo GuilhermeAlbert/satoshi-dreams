@@ -60,7 +60,7 @@ export const smallDreams: DreamItem[] = [
     "one-coffee",
     "absurd",
     3,
-    "/images/essentials/coffee.svg",
+    "/images/webp/art-coffee.webp",
     tr("One good coffee", "Um bom café", "Un buen café"),
     tr(
       "One cup of coffee. Add another if you still have a long shopping list.",
@@ -72,7 +72,7 @@ export const smallDreams: DreamItem[] = [
     "one-pizza",
     "absurd",
     22,
-    "/images/webp/pizza.webp",
+    "/images/webp/art-one-pizza.webp",
     tr("One pizza", "Uma pizza", "Una pizza"),
     tr(
       "Start with one. You can always order another billion later.",
@@ -84,7 +84,7 @@ export const smallDreams: DreamItem[] = [
     "hardware-wallet",
     "technology",
     100,
-    "/images/essentials/wallet.svg",
+    "/images/webp/art-hardware-wallet.webp",
     tr("Hardware wallet", "Carteira física", "Cartera física"),
     tr(
       "One hardware wallet to keep your private keys offline.",
@@ -96,7 +96,7 @@ export const smallDreams: DreamItem[] = [
     "bitcoin-node",
     "technology",
     500,
-    "/images/essentials/node.svg",
+    "/images/webp/art-bitcoin-node.webp",
     tr(
       "Your own Bitcoin node",
       "Seu próprio nó Bitcoin",
@@ -112,7 +112,7 @@ export const smallDreams: DreamItem[] = [
     "one-sports-car",
     "luxury",
     300000,
-    "/images/webp/ferrari.webp",
+    "/images/webp/art-sports-car.webp",
     tr("One sports car", "Um carro esportivo", "Un deportivo"),
     tr(
       "One car, two seats and a very small dent in the budget.",
@@ -124,7 +124,7 @@ export const smallDreams: DreamItem[] = [
     "ocean-yacht",
     "luxury",
     10000000,
-    "/images/essentials/yacht.svg",
+    "/images/webp/art-ocean-yacht.webp",
     tr("An ocean yacht", "Um iate para o oceano", "Un yate para el océano"),
     tr(
       "A yacht to go with the island. This estimate covers the boat; crew and fuel are separate.",
@@ -136,7 +136,7 @@ export const smallDreams: DreamItem[] = [
     "football-stadium",
     "sports",
     1000000000,
-    "/images/essentials/stadium.svg",
+    "/images/webp/art-football-stadium.webp",
     tr("A football stadium", "Um estádio de futebol", "Un estadio de fútbol"),
     tr(
       "Build a stadium and give every seat a view. One fictional construction budget, team not included.",
