@@ -23,7 +23,7 @@
 .heroIntro {
   max-width: 490px;
   margin-top: 28px;
-  color: var(--color-ink-soft);
+  color: var(--color-muted);
   font-size: 20px;
   line-height: 1.65;
 }
