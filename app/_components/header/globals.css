@@ -1,0 +1,451 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: light-dark(#faf6ef, #191d1b);
+  --foreground: light-dark(#0d1c2f, #eee9df);
+  --surface: light-dark(#fffdfa, #222824);
+  --cream-deep: light-dark(#f0e5d5, #2b332c);
+  --muted: light-dark(#5d6879, #b3bcb1);
+  --line: light-dark(rgb(13 28 47 / 13%), rgb(226 232 219 / 15%));
+  --gold: light-dark(#966018, #d8ba81);
+  --forest: light-dark(#284c3b, #b2cbb0);
+  --gold-soft: light-dark(#f2dfbc, #3e3729);
+  --sage: light-dark(#dfe7dc, #354236);
+  --action-ink: light-dark(#0d1c2f, #344239);
+  --action-ink-hover: light-dark(#19304b, #405547);
+  --action-forest: light-dark(#284c3b, #36543f);
+  --body-glow: light-dark(rgb(239 227 208 / 58%), rgb(85 106 75 / 10%));
+  --image-surface: light-dark(#eee9de, #2b332c);
+  --artwork-blend: multiply;
+  --artwork-filter: saturate(0.98) contrast(1.02);
+  --card-shadow: light-dark(rgb(13 28 47 / 7%), rgb(0 0 0 / 12%));
+  --card-hover-shadow: light-dark(rgb(13 28 47 / 11%), rgb(0 0 0 / 20%));
+  --button-shadow: light-dark(rgb(13 28 47 / 18%), rgb(0 0 0 / 20%));
+  --popover-shadow: light-dark(rgb(13 28 47 / 13%), rgb(0 0 0 / 32%));
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --artwork-blend: normal;
+  --artwork-filter: saturate(0.92) drop-shadow(0 10px 24px rgb(0 0 0 / 12%));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --artwork-blend: normal;
+    --artwork-filter: saturate(0.92) drop-shadow(0 10px 24px rgb(0 0 0 / 12%));
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Cream remains light for text on filled buttons. Canvas backgrounds use
+     --background separately, because these legacy utilities serve both roles. */
+  --color-cream: #faf6ef;
+  --color-cream-deep: var(--cream-deep);
+  --color-surface: var(--surface);
+  --color-ink: var(--foreground);
+  --color-ink-soft: var(--action-ink-hover);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-forest: var(--forest);
+  --color-gold-soft: var(--gold-soft);
+  --color-sage: var(--sage);
+  --shadow-card: 0 16px 45px var(--card-shadow);
+  --shadow-card-hover: 0 24px 70px var(--card-hover-shadow);
+  --shadow-button: 0 16px 34px var(--button-shadow);
+  --font-sans:
+    var(--font-body), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  min-width: 320px;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background:
+    radial-gradient(
+      circle at 72% 8%,
+      var(--body-glow),
+      transparent 34%
+    ),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 28%, transparent);
+}
+
+.artwork-image {
+  filter: var(--artwork-filter);
+  mix-blend-mode: var(--artwork-blend);
+}
+
+.bg-cream {
+  background-color: var(--background);
+}
+
+.bg-ink {
+  background-color: var(--action-ink);
+}
+
+.bg-forest {
+  background-color: var(--action-forest);
+}
+
+.dream-card > a:first-child {
+  background-color: var(--image-surface);
+}
+
+[class~="bg-[#f1e8db]"] {
+  background-color: var(--cream-deep);
+}
+
+@media (hover: hover) {
+  .hover\:bg-ink:hover {
+    background-color: var(--action-ink);
+  }
+
+  .hover\:bg-ink-soft:hover {
+    background-color: var(--action-ink-hover);
+  }
+
+  .hover\:bg-white:hover {
+    background-color: color-mix(in srgb, var(--surface) 88%, var(--foreground));
+  }
+}
+
+.disabled\:bg-ink\/10:disabled {
+  background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.header-control {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--foreground);
+  transition: background-color 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.header-control:hover,
+.header-control[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--forest) 45%, var(--line));
+  background: color-mix(in srgb, var(--sage) 35%, var(--surface));
+}
+
+.language-control {
+  min-width: 64px;
+}
+
+.header-cart-indicator {
+  background: var(--forest);
+  border-color: var(--surface);
+}
+
+.preference-popover {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 248px;
+  max-width: calc(100vw - 40px);
+  padding: 10px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 16px 46px var(--popover-shadow);
+  animation: preference-in 0.16s ease-out both;
+}
+
+.preference-option {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.preference-option[aria-selected="true"] {
+  font-weight: 800;
+}
+
+.preference-option.is-active {
+  border-color: color-mix(in srgb, var(--forest) 28%, transparent);
+  background: color-mix(in srgb, var(--sage) 50%, var(--surface));
+}
+
+@keyframes preference-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  .site-brand > span {
+    gap: 8px;
+  }
+
+  .site-brand :is(svg, img) {
+    width: 32px;
+    height: 40px;
+  }
+
+  .site-brand .font-serif {
+    font-size: 20px;
+  }
+
+  .theme-menu .preference-popover {
+    right: -116px;
+  }
+}
+
+.hero-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+
+.soft-image-mask {
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 54%,
+    #000 60%,
+    rgba(0, 0, 0, 0.7) 76%,
+    transparent 96%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-serif {
+  font-weight: 650;
+  font-variation-settings:
+    "SOFT" 15,
+    "WONK" 0;
+  letter-spacing: -0.045em;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button {
+  -webkit-appearance: none;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+.budget-summary {
+  container-type: inline-size;
+}
+.budget-values > div {
+  min-width: 0;
+}
+.budget-summary:not(.compact) .budget-values {
+  grid-template-columns: minmax(0, 1fr);
+}
+.budget-summary:not(.compact) .budget-values > div {
+  text-align: left;
+}
+.budget-values p + p {
+  overflow-wrap: anywhere;
+}
+@container (min-width: 400px) {
+  .budget-summary:not(.compact) .budget-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .budget-summary:not(.compact) .budget-values > div:last-child {
+    text-align: right;
+  }
+}
+.bg-forest .budget-progress {
+  background: #d8bc82;
+}
+.budget-progress {
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.cart-dock {
+  position: fixed;
+  z-index: 45;
+  right: 24px;
+  bottom: 24px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+}
+.cart-launch .budget-summary p {
+  font-size: 11px;
+}
+.cart-launch .budget-summary p + p {
+  font-size: clamp(11px, 4.6cqi, 15px);
+  overflow-wrap: anywhere;
+}
+.cart-toast {
+  margin-bottom: 12px;
+  animation: notice-in 0.2s ease-out both;
+}
+.cart-count {
+  animation: count-pop 0.22s ease-out;
+}
+.app-dialog {
+  border: 1px solid var(--color-line);
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  max-height: min(90dvh, 950px);
+  width: min(560px, calc(100vw - 32px));
+  margin: auto;
+  border-radius: 24px;
+  box-shadow: 0 32px 100px var(--popover-shadow);
+}
+.app-dialog::backdrop {
+  background: light-dark(rgb(13 28 47 / 44%), rgb(0 0 0 / 64%));
+  backdrop-filter: blur(5px);
+}
+.app-dialog[open] {
+  animation: notice-in 0.2s ease-out both;
+}
+.cart-dialog {
+  margin-right: 24px;
+  height: min(900px, calc(100dvh - 48px));
+}
+.cart-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cart-body {
+  flex: 1;
+  min-height: 0;
+}
+.cart-footer {
+  flex-shrink: 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.page-with-cart:has(.cart-dock) {
+  padding-bottom: 180px;
+}
+.dream-card .purchase-add:active {
+  transform: scale(0.98);
+}
+.hero-number {
+  letter-spacing: -0.07em;
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes count-pop {
+  50% {
+    transform: scale(1.2);
+  }
+}
+@media (max-width: 639px) {
+  .cart-dock {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    max-width: none;
+  }
+  .cart-launch {
+    padding: 12px 16px;
+  }
+  .cart-launch > span:first-child {
+    display: none;
+  }
+  .cart-launch > span:last-child {
+    margin-top: 0;
+  }
+  .cart-dialog {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: none;
+    height: min(90dvh, 950px);
+    max-height: 90dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+  .cart-footer {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
