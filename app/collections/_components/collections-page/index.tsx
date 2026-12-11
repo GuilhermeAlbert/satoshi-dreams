@@ -64,7 +64,7 @@ export function CollectionsPage() {
       </div>
       {isShared && shared.length > 0 ? <button type="button" onClick={() => collection.add(shared)} className="mt-6 rounded-full bg-ink px-6 py-3 font-bold text-cream">{shared.every(slug => collection.has(slug)) ? copy.actions.addedToCollection : text.saveShared}</button> : null}
       {collection.slugs.length > 0 ? <div className="mt-6"><ShareActions label={text.shareCollection} copiedLabel={copy.actions.copied} copyLabel={copy.actions.copyLink} shareLabel={copy.actions.share} sharedLabel={copy.actions.shared} title="Satoshi Dreams" text={text.collection} url={shareUrl} /></div> : null}
-      <p className="mt-7 text-sm text-muted" role="status">{filteredItems.length} {text.count}</p>
+      <p className="mt-7 text-sm text-muted" role="status">{filteredItems.length} {filteredItems.length === 1 ? text.count.slice(0, -1) : text.count}</p>
       {filteredItems.length > 0 ? <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{filteredItems.map(item => <DreamCard item={item} key={item.slug} locale={locale} />)}</div> : <div className="mt-5 rounded-xl border border-line bg-surface p-10 text-center"><p className="font-serif text-2xl">{isShared && shared.length === 0 ? text.emptyShared : savedOnly ? copy.common.savedEmpty : copy.common.noResults}</p><button className="mt-5 font-bold underline underline-offset-4" onClick={() => { if (searchInput.current) searchInput.current.value = ""; window.history.replaceState(null, "", `${basePath}${pathname}`); }} type="button">{text.clearFilters}</button></div>}
     </Container></section>
   </main>;
