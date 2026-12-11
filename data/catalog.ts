@@ -7,6 +7,7 @@ import type {
   LocalizedDreamItem,
 } from "@/types";
 import { smallDreams } from "./small-dreams";
+import { absurdDreams } from "./absurd-dreams";
 import { assetPath } from "@/lib/site-config";
 import { relatedBySlug } from "./item-detail";
 import { statValueCopy } from "./stat-values";
@@ -24,14 +25,14 @@ const images = {
 } as const;
 
 export const heroImage = images.hero;
-export const aboutImage = images.satoshiAbout;
+export const aboutImage = assetPath("/images/webp/art-satoshi-about.webp");
 export const coverImage = assetPath("/images/optimized/cover.png");
 
 export const categories: Category[] = [
   {
     id: "luxury",
     image: assetPath("/images/webp/gulfstream.webp"),
-    itemCount: 4,
+    itemCount: 10,
     title: {
       en: "Luxury",
       "pt-br": "Luxo",
@@ -63,7 +64,7 @@ export const categories: Category[] = [
   {
     id: "art",
     image: assetPath("/images/webp/da-vinci.webp"),
-    itemCount: 2,
+    itemCount: 4,
     title: {
       en: "Art & castles",
       "pt-br": "Arte e castelos",
@@ -79,7 +80,7 @@ export const categories: Category[] = [
   {
     id: "technology",
     image: assetPath("/images/webp/art-falcon-9.webp"),
-    itemCount: 3,
+    itemCount: 10,
     title: {
       en: "Bitcoin & tech",
       "pt-br": "Bitcoin e tecnologia",
@@ -94,31 +95,31 @@ export const categories: Category[] = [
   {
     id: "sports",
     image: assetPath("/images/webp/art-football-stadium.webp"),
-    itemCount: 1,
+    itemCount: 3,
     title: {
       en: "Sports",
       "pt-br": "Esportes",
       es: "Deportes",
     },
     description: {
-      en: "A stadium for your imaginary football season.",
-      "pt-br": "Um estádio para sua temporada imaginária de futebol.",
-      es: "Un estadio para tu temporada imaginaria de fútbol.",
+      en: "A stadium, ten million vuvuzelas and bowling for giraffes.",
+      "pt-br": "Um estádio, dez milhões de vuvuzelas e boliche para girafas.",
+      es: "Un estadio, diez millones de vuvuzelas y bolos para jirafas.",
     },
   },
   {
     id: "absurd",
     image: assetPath("/images/webp/art-billion-pizzas.webp"),
-    itemCount: 3,
+    itemCount: 21,
     title: {
       en: "Food & oddities",
       "pt-br": "Comida e absurdos",
       es: "Comida y absurdos",
     },
     description: {
-      en: "Order a coffee, a pizza or a billion pizzas.",
-      "pt-br": "Peça um café, uma pizza ou um bilhão de pizzas.",
-      es: "Pide un café, una pizza o mil millones de pizzas.",
+      en: "Coffee, a rubber duck armada and several orders to explain at home.",
+      "pt-br": "Café, uma armada de patinhos e várias compras para explicar em casa.",
+      es: "Café, una armada de patitos y varias compras que explicar en casa.",
     },
   },
 ];
@@ -731,6 +732,7 @@ export const dreamItems: DreamItem[] = [
     ],
   },
   ...smallDreams,
+  ...absurdDreams,
 ];
 
 export const categoryOrder: CategoryId[] = [
