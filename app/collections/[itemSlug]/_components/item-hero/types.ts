@@ -4,9 +4,7 @@ import type { Locale, LocalizedDreamItem } from "@/types";
 
 export type ItemHeroProps = {
   copy: SiteCopy;
-  isSaved: boolean;
   item: LocalizedDreamItem;
   locale: Locale;
   meta: ItemDetailMeta;
-  onToggleCollection: () => void;
 };

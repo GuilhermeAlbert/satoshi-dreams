@@ -1,3 +1,4 @@
+import { challengeCopy } from "@/data/challenge-copy";
 import { priceCopy } from "@/data/price-copy";
 import type { Locale, NavItem } from "@/types";
 
@@ -56,7 +57,7 @@ export const siteCopy = {
     },
     home: {
       eyebrow: "1,000,000 BTC. Endless possibilities.",
-      title: "What if Satoshi woke up today?",
+      title: challengeCopy["en"].hero,
       subtitle: "Explore what 1 million bitcoins could buy.",
       signature: "Imagination. Bitcoin. Infinite possibilities.",
       metrics: [
@@ -76,7 +77,7 @@ export const siteCopy = {
     },
     collections: {
       eyebrow: "collections",
-      title: "Organized dreams. Infinite possibilities.",
+      title: challengeCopy["en"].catalog,
       subtitle:
         "Browse themed collections and save the purchases that feel most absurd, elegant or historically strange.",
       cta: "how collections work",
@@ -107,15 +108,9 @@ export const siteCopy = {
     },
     how: {
       eyebrow: "how it works",
-      title: "Simple data, polished storytelling.",
-      intro:
-        "Every dream starts as a curated idea, becomes a visual card, and can be saved locally without accounts or friction.",
-      steps: [
-        ["Choose a dream", "Explore illustrated jets, islands, artworks and improbable purchases. Open any item to see its story."],
-        ["Follow the Bitcoin quote", "Illustrative USD estimates are converted using the current BTC/USD quote. A dated fallback keeps the comparisons available offline."],
-        ["Keep your favorites", "Save dreams on this device without creating an account. Your favorites remain here when you come back."],
-        ["Share a little daydream", "Send an item or share your saved collection through a link. Friends can browse it and save their own favorites."],
-      ],
+      title: challengeCopy["en"].methodTitle,
+      intro: challengeCopy["en"].methodIntro,
+      steps: challengeCopy["en"].steps,
       contributeTitle: "Contribute a new impossible purchase",
       contributeText:
         "Add a data entry, include a polished image, keep the tone playful, and open a pull request with sources or context for the estimate.",
@@ -159,7 +154,7 @@ export const siteCopy = {
     },
     home: {
       eyebrow: "1.000.000 BTC. Infinitas possibilidades.",
-      title: "E se Satoshi acordasse hoje?",
+      title: challengeCopy["pt-br"].hero,
       subtitle: "Explore o que 1 milhão de bitcoins poderia comprar.",
       signature: "Imaginação. Bitcoin. Infinitas possibilidades.",
       metrics: [
@@ -180,7 +175,7 @@ export const siteCopy = {
     },
     collections: {
       eyebrow: "coleções",
-      title: "Sonhos organizados. Possibilidades infinitas.",
+      title: challengeCopy["pt-br"].catalog,
       subtitle:
         "Navegue por coleções temáticas e salve compras absurdas, elegantes ou historicamente estranhas.",
       cta: "como funcionam as coleções",
@@ -212,15 +207,9 @@ export const siteCopy = {
     },
     how: {
       eyebrow: "como funciona",
-      title: "Dados simples, narrativa bem acabada.",
-      intro:
-        "Cada sonho começa como uma ideia curada, vira um card visual e pode ser salvo localmente sem conta ou fricção.",
-      steps: [
-        ["Escolha um sonho", "Explore jatos, ilhas, obras de arte e compras improváveis. Abra um item para conhecer sua história."],
-        ["Acompanhe a cotação", "As estimativas em dólar são convertidas pela cotação atual do Bitcoin. Uma cotação anterior, com data, mantém as comparações disponíveis sem conexão."],
-        ["Guarde seus favoritos", "Salve sonhos neste dispositivo sem criar uma conta. Seus favoritos continuam aqui quando você voltar."],
-        ["Compartilhe seus sonhos", "Envie um item ou sua coleção por um link. Quem receber pode explorar os sonhos e salvar os próprios favoritos."],
-      ],
+      title: challengeCopy["pt-br"].methodTitle,
+      intro: challengeCopy["pt-br"].methodIntro,
+      steps: challengeCopy["pt-br"].steps,
       contributeTitle: "Contribua com uma nova compra impossível",
       contributeText:
         "Adicione uma entrada de dados, inclua uma imagem bem acabada, mantenha o tom divertido e abra um pull request com fontes ou contexto da estimativa.",
@@ -264,7 +253,7 @@ export const siteCopy = {
     },
     home: {
       eyebrow: "1.000.000 BTC. Posibilidades infinitas.",
-      title: "¿Y si Satoshi despertara hoy?",
+      title: challengeCopy["es"].hero,
       subtitle: "Explora lo que 1 millón de bitcoins podría comprar.",
       signature: "Imaginación. Bitcoin. Posibilidades infinitas.",
       metrics: [
@@ -285,7 +274,7 @@ export const siteCopy = {
     },
     collections: {
       eyebrow: "colecciones",
-      title: "Sueños organizados. Posibilidades infinitas.",
+      title: challengeCopy["es"].catalog,
       subtitle:
         "Navega por colecciones temáticas y guarda las compras más absurdas, elegantes o históricamente extrañas.",
       cta: "cómo funcionan las colecciones",
@@ -317,15 +306,9 @@ export const siteCopy = {
     },
     how: {
       eyebrow: "cómo funciona",
-      title: "Datos simples, narrativa pulida.",
-      intro:
-        "Cada sueño empieza como una idea curada, se vuelve una tarjeta visual y puede guardarse localmente sin cuentas ni fricción.",
-      steps: [
-        ["Elige un sueño", "Explora jets, islas, obras de arte y compras improbables. Abre un artículo para conocer su historia."],
-        ["Sigue la cotización", "Las estimaciones en dólares se convierten con la cotización actual de Bitcoin. Una cotización anterior, con fecha, mantiene las comparaciones sin conexión."],
-        ["Guarda tus favoritos", "Guarda sueños en este dispositivo sin crear una cuenta. Tus favoritos seguirán aquí cuando vuelvas."],
-        ["Comparte tus sueños", "Envía un artículo o tu colección mediante un enlace. Tus amigos pueden explorar los sueños y guardar sus favoritos."],
-      ],
+      title: challengeCopy["es"].methodTitle,
+      intro: challengeCopy["es"].methodIntro,
+      steps: challengeCopy["es"].steps,
       contributeTitle: "Contribuye una nueva compra imposible",
       contributeText:
         "Añade una entrada de datos, incluye una imagen pulida, conserva el tono lúdico y abre un pull request con fuentes o contexto para la estimación.",

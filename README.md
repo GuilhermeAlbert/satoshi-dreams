@@ -10,11 +10,13 @@ An open source, illustrated shopping list of jets, islands, art and improbable p
 
 ## Features
 
-- Eight illustrated dreams with their own detail and share pages.
+- Fifteen illustrated dreams, from a coffee to a country, with detail and share pages.
 - English, Brazilian Portuguese and Spanish, with browser language detection and a saved language choice.
-- Current BTC/USD quote, refreshed every five minutes, with a dated offline fallback.
-- Search, category filters and saved-only browsing.
-- Collections saved in the browser and shareable through a link.
+- Current BTC/USD quote with a dated offline fallback; each shopping attempt keeps a fixed quote until explicitly updated.
+- Search, categories, price sorting and filters for purchases that fit the remaining balance.
+- A floating shopping bag with quantities, integer-satoshi budget calculations, removal/undo, reset confirmation and progress milestones.
+- Attempts saved in the browser, shareable with quantities and quote, plus downloadable result cards.
+- A hooded-face logo and favicon, self-hosted Fraunces and Manrope fonts.
 - Copy, native sharing, X and WhatsApp actions.
 - Static pages, localized metadata, social previews, sitemap and a 404 page.
 - Responsive layouts, keyboard navigation and reduced-motion support.

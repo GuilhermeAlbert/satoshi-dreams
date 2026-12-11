@@ -20,7 +20,7 @@ export function formatBtc(value: number, locale: Locale) {
   };
 
   return `${new Intl.NumberFormat(localeMap[locale], {
-    maximumFractionDigits: value < 1 ? 8 : value < 100 ? 2 : 0,
+    maximumFractionDigits: 8,
   }).format(value)} BTC`;
 }
 
@@ -60,6 +60,6 @@ export function getFortuneShare(priceBtc: number) {
 
 export function formatPercent(value: number, locale: Locale) {
   return new Intl.NumberFormat(locale === "en" ? "en-US" : locale === "pt-br" ? "pt-BR" : "es-ES", {
-    maximumFractionDigits: value > 0 && value < 0.1 ? 6 : 1,
+    maximumFractionDigits: (value > 0 && value < 0.1) || (value > 99.9 && value < 100) ? 6 : 1,
   }).format(value);
 }

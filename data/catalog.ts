@@ -6,6 +6,7 @@ import type {
   LocalizedCategory,
   LocalizedDreamItem,
 } from "@/types";
+import { smallDreams } from "./small-dreams";
 import { assetPath } from "@/lib/site-config";
 import { relatedBySlug } from "./item-detail";
 import { statValueCopy } from "./stat-values";
@@ -586,6 +587,7 @@ export const dreamItems: DreamItem[] = [
       },
     ],
   },
+  ...smallDreams,
 ];
 
 export const categoryOrder: CategoryId[] = [

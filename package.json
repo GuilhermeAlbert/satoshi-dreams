@@ -5,13 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
-    "start": "node scripts/serve-export.mjs",
+    "start": "node lib/static-preview.mjs",
     "lint": "eslint --max-warnings=0",
-    "test": "node --import ./scripts/register-test-aliases.mjs --test tests/*.test.mjs",
+    "test": "node --import ./tests/register-aliases.mjs --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
-    "verify:export": "node --import ./scripts/register-test-aliases.mjs scripts/verify-export.mjs",
-    "prebuild": "node scripts/prepare-images.mjs && node scripts/update-bitcoin-price.mjs",
-    "predev": "node scripts/prepare-images.mjs"
+    "verify:export": "node --import ./tests/register-aliases.mjs tests/verify-export.mjs"
   },
   "dependencies": {
     "next": "16.2.6",

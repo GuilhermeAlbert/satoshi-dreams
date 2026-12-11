@@ -4,7 +4,7 @@ import { dreamItems, getLocalizedItems, getLocalizedCategories } from '../data/c
 import { formatUsd, getFortuneShare } from '../lib/utils.ts';
 
 test('every fictional USD estimate uses the same 73000 USD reference per BTC', () => {
-  for (const item of dreamItems) assert.equal(item.priceUsd, item.priceBtc * 73000, item.slug);
+  for (const item of dreamItems) assert.ok(Math.abs(item.priceUsd - item.priceBtc * 73000) < 0.001, item.slug);
 });
 
 test('category counts describe the actual catalog in all three languages', () => {

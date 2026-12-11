@@ -22,7 +22,7 @@ NEXT_PUBLIC_BASE_PATH=/satoshi-dreams npm start
 
 Open `http://localhost:3000/satoshi-dreams/`. Use `PORT` to choose a different preview port. For a root-hosted site, omit `NEXT_PUBLIC_BASE_PATH` and set `NEXT_PUBLIC_SITE_URL` to its origin. The base path is compiled into the app and must be rebuilt when changed.
 
-The `prebuild` script generates WebP artwork from the original PNGs and refreshes the dated BTC/USD build snapshot. Browser sessions request a fresh public Coinbase spot quote on load and every five minutes. A failed quote request keeps the newest valid cached or build quote, visibly labeled with its retrieval time. No API key or paid service is required. Item USD prices remain illustrative catalog estimates.
+The Next.js build configuration generates WebP artwork from the original PNGs and refreshes the dated BTC/USD build snapshot. Browser sessions request a fresh public Coinbase spot quote on load and every five minutes. A failed quote request keeps the newest valid cached or build quote, visibly labeled with its retrieval time. No API key or paid service is required. Item USD prices remain illustrative catalog estimates.
 
 ## Publishing
 
@@ -32,6 +32,10 @@ The public address is https://guilhermealbert.github.io/satoshi-dreams/.
 
 ## Catalog edits
 
-Edit `data/catalog.ts` for item copy, illustrative USD estimates, statistics, translations and related artwork. The original `priceBtc` field records the legacy reference; displayed prices are always derived from `priceUsd` and the shared quote. Category counts are calculated from available items. Add a PNG to `public/images/optimized/` and its basename to `scripts/prepare-images.mjs` to generate an optimized WebP. Every item needs all three translations and a unique slug.
+Edit `data/catalog.ts` for item copy, illustrative USD estimates, statistics, translations and related artwork. The original `priceBtc` field records the legacy reference; displayed prices are derived from `priceUsd` and the attempt’s fixed quote, rounded to integer satoshis. Add smaller purchases in `data/small-dreams.ts`. Category counts are calculated from available items. Add a PNG to `public/images/optimized/` and its basename to the artwork list in `next.config.ts` to generate an optimized WebP. Every item needs all three translations and a unique slug.
 
-Collections are stored at `satoshi-dreams.collection` on the browser's origin. Shared links contain only validated catalog slugs, preserve language and do not require an account. Clearing site data removes the local collection. Browser storage failures fall back to the current tab's memory.
+Challenges are stored at `satoshi-dreams.challenge.v2` on the browser’s origin. Legacy bookmarks at `satoshi-dreams.collection` migrate to single-quantity purchases. Shared links contain a validated versioned payload with catalog slugs, integer quantities, the quote and completion state; opening a link previews it without overwriting the visitor’s attempt. Imports require confirmation when an existing collection would be replaced. Quantities use integer-satoshi arithmetic and cannot grow beyond the balance. Explicit quote refresh can put an existing collection over budget; the UI then asks the visitor to reduce purchases. Clearing site data removes the local collection. Browser storage failures fall back to the current tab's memory.
+
+## Identity and accessibility
+
+The hooded mark is a native SVG in `ui/components/hood-mark`; `public/favicon.svg` uses the same paths. Fonts in `app/fonts/` are served locally through `next/font/local`, with their original SIL licenses included. Native dialogs provide modal focus containment and Escape handling. The shopping bag appears as a floating summary on desktop and a bottom sheet on mobile, with safe-area spacing, reduced-motion support and page padding to keep content reachable. Result cards are generated locally in the browser without an upload service.

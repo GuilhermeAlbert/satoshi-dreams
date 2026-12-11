@@ -1,47 +1,91 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { bitcoinQuote } from "@/data/bitcoin-quote";
-import { fetchBitcoinQuote, parseStoredQuote, quoteStorageKey, type BitcoinQuote } from "@/lib/bitcoin-price";
+import {
+  fetchBitcoinQuote,
+  parseStoredQuote,
+  quoteStorageKey,
+  type BitcoinQuote,
+} from "@/lib/bitcoin-price";
 
-const BitcoinPriceContext = createContext({ quote: bitcoinQuote, live: false });
+const BitcoinPriceContext = createContext({
+  quote: bitcoinQuote,
+  live: false,
+  refresh: async (): Promise<BitcoinQuote | null> => null,
+});
 
-export function BitcoinPriceProvider({ children }: { children: React.ReactNode }) {
+export function BitcoinPriceProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [state, setState] = useState({ quote: bitcoinQuote, live: false });
-
-  useEffect(() => {
-    let active = true;
-    let pending = false;
-    let latest: BitcoinQuote = bitcoinQuote;
-    try {
-      const stored = parseStoredQuote(localStorage.getItem(quoteStorageKey));
-      if (stored && Date.parse(stored.fetchedAt) > Date.parse(latest.fetchedAt)) latest = stored;
-    } catch { /* The build snapshot works when browser storage is disabled. */ }
-
-    async function refresh() {
-      if (pending) return;
-      pending = true;
+  const latest = useRef<BitcoinQuote>(bitcoinQuote);
+  const mounted = useRef(false);
+  const pending = useRef<Promise<BitcoinQuote | null> | null>(null);
+  const refresh = useCallback(() => {
+    if (pending.current) return pending.current;
+    pending.current = (async () => {
       try {
         const quote = await fetchBitcoinQuote();
-        latest = quote;
-        if (active) {
+        latest.current = quote;
+        if (mounted.current) {
           setState({ quote, live: true });
-          try { localStorage.setItem(quoteStorageKey, JSON.stringify(quote)); } catch { /* Keep the in-memory quote. */ }
+          try {
+            localStorage.setItem(quoteStorageKey, JSON.stringify(quote));
+          } catch {
+            /* In-memory fallback remains available. */
+          }
         }
+        return quote;
       } catch {
-        if (active) setState({ quote: latest, live: false });
+        if (mounted.current) setState({ quote: latest.current, live: false });
+        return null;
       } finally {
-        pending = false;
+        pending.current = null;
       }
-    }
-
-    // Defer the initial cache read/render to avoid synchronous effect state updates.
-    const start = setTimeout(() => { setState({ quote: latest, live: false }); void refresh(); }, 0);
-    const timer = setInterval(() => { void refresh(); }, 300_000);
-    return () => { active = false; clearTimeout(start); clearInterval(timer); };
+    })();
+    return pending.current;
   }, []);
-
-  return <BitcoinPriceContext.Provider value={state}>{children}</BitcoinPriceContext.Provider>;
+  useEffect(() => {
+    mounted.current = true;
+    try {
+      const stored = parseStoredQuote(localStorage.getItem(quoteStorageKey));
+      if (
+        stored &&
+        Date.parse(stored.fetchedAt) > Date.parse(latest.current.fetchedAt)
+      )
+        latest.current = stored;
+    } catch {
+      /* Build quote is always available. */
+    }
+    const start = setTimeout(() => {
+      setState({ quote: latest.current, live: false });
+      void refresh();
+    }, 0);
+    const timer = setInterval(() => {
+      void refresh();
+    }, 300_000);
+    return () => {
+      mounted.current = false;
+      clearTimeout(start);
+      clearInterval(timer);
+    };
+  }, [refresh]);
+  return (
+    <BitcoinPriceContext.Provider value={{ ...state, refresh }}>
+      {children}
+    </BitcoinPriceContext.Provider>
+  );
 }
-
-export function useBitcoinPrice() { return useContext(BitcoinPriceContext); }
+export function useBitcoinPrice() {
+  return useContext(BitcoinPriceContext);
+}
