@@ -20,7 +20,7 @@ export function Header() {
   const links = getNavItems(locale);
   function active(href: string) {
     const target = localizedPath(href, locale);
-    return pathname.replace(//$/, "") === target.replace(//$/, "") || (href === "/collections" && pathname.includes("/collections/"));
+    return pathname.replace(/[/]$/, "") === target.replace(/[/]$/, "") || (href === "/collections" && pathname.includes("/collections/"));
   }
   return <header className="relative z-40">
     <a className="sr-only focus:not-sr-only focus:absolute focus:left-5 focus:top-2 focus:z-50 focus:rounded focus:bg-ink focus:p-3 focus:text-cream" href="#main-content">{extra.skip}</a>
