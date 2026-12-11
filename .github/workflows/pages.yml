@@ -5,7 +5,7 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -19,12 +19,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - name: Apply verified release
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('satoshi-shopping-copy.patch') != ''
-        run: |
-          echo '10f3eb2a0cf3bf7871071dbd4293d77b4afeba54ffa80cf0c7993a6d3e66f765  satoshi-shopping-copy.patch' | sha256sum --check
-          git apply --check satoshi-shopping-copy.patch
-          git apply --index satoshi-shopping-copy.patch
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -35,15 +29,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run verify:export
-      - name: Save verified source and remove release payload
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('satoshi-shopping-copy.patch') != ''
-        run: |
-          git rm satoshi-shopping-copy.patch
-          git add data/bitcoin-quote.ts
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'fix: refine localized copy and responsive budget display'
-          git push origin HEAD:main
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
