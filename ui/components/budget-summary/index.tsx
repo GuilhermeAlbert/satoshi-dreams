@@ -11,7 +11,7 @@ export function BudgetSummary({ compact = false }: { compact?: boolean }) {
   const percent = Math.min(100, Math.max(0, challenge.percent));
   return (
     <div className={compact ? "budget-summary compact" : "budget-summary"}>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="budget-values grid grid-cols-2 gap-4">
         <div>
           <p className="text-xs font-semibold opacity-75">
             {text.spent} <span className="text-[10px]">BTC</span>
