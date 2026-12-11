@@ -1,0 +1,71 @@
+name: Verify and publish GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  NEXT_PUBLIC_BASE_PATH: /satoshi-dreams
+  NEXT_PUBLIC_SITE_URL: https://guilhermealbert.github.io/satoshi-dreams
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Apply verified release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('satoshi-release.patch') != ''
+        run: |
+          echo '911daeeeb21aebacb6cffba16e5a947b08df0925b2a70b8c29c214def8df91a2  satoshi-release.patch' | sha256sum --check
+          git apply --check satoshi-release.patch
+          git apply --index satoshi-release.patch
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run verify:export
+      - name: Save verified source and remove release payload
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && hashFiles('satoshi-release.patch') != ''
+        run: |
+          git rm satoshi-release.patch
+          git add data/bitcoin-quote.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'feat: finish multilingual Satoshi Dreams and GitHub Pages'
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: out
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment
