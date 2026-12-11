@@ -164,7 +164,8 @@ export function ShoppingCart() {
                       <Link
                         href={`/collections/${item.slug}`}
                         onClick={close}
-                        aria-label={`${copy.actions.viewDetails}: ${item.name}`}                        className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-cream-deep"
+                        aria-label={`${copy.actions.viewDetails}: ${item.name}`}
+                        className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-cream-deep sm:size-20"
                       >
                         <Image
                           src={item.image}
@@ -182,20 +183,6 @@ export function ShoppingCart() {
                         >
                           {item.name}
                         </Link>
-                        <p className="mt-2 break-words text-sm font-bold tabular-nums">
-                          {formatBtc(
-                            (unitSats(item.slug, c.quote) * purchase.quantity) /
-                              satsPerBtc,
-                            locale,
-                          )}
-                        </p>
-                        <p className="mt-1 text-xs text-muted">
-                          {formatBtc(
-                            unitSats(item.slug, c.quote) / satsPerBtc,
-                            locale,
-                          )}{" "}
-                          {text.unit}
-                        </p>
                       </div>
                       <button
                         aria-label={`${text.remove}: ${item.name}`}
@@ -206,8 +193,24 @@ export function ShoppingCart() {
                         <Icon name="trash" size={17} />
                       </button>
                     </div>
+                    <div className="mt-3 min-w-0 break-words sm:ml-24">
+                      <p className="text-sm font-bold tabular-nums">
+                        {formatBtc(
+                          (unitSats(item.slug, c.quote) * purchase.quantity) /
+                            satsPerBtc,
+                          locale,
+                        )}
+                      </p>
+                      <p className="mt-1 text-xs text-muted">
+                        {formatBtc(
+                          unitSats(item.slug, c.quote) / satsPerBtc,
+                          locale,
+                        )}{" "}
+                        {text.unit}
+                      </p>
+                    </div>
                     {!c.state.finished && (
-                      <div className="ml-24 mt-4">
+                      <div className="mt-4 sm:ml-24">
                         <PurchaseControls slug={item.slug} name={item.name} />
                       </div>
                     )}
