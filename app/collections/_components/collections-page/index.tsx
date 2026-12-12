@@ -16,20 +16,12 @@ import {
 } from "@/lib/challenge";
 import { parseCollection } from "@/lib/collections";
 import { basePath } from "@/lib/site-config";
-import { cx, formatBtc, formatPercent } from "@/lib/utils";
+import { cx, formatBtc, formatPercent, matchesCatalogSearch } from "@/lib/utils";
 import { Container } from "@/ui/components/container";
 import { DreamCard } from "@/ui/components/dream-card";
 import { BudgetSummary } from "@/ui/components/budget-summary";
 import { Icon } from "@/ui/components/icon";
 import { useLanguage } from "@/app/_components/language-provider";
-function normalize(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
-
 export function CollectionsPage() {
   const { copy, locale } = useLanguage();
   const text = challengeCopy[locale];
@@ -80,9 +72,7 @@ export function CollectionsPage() {
         (category === "all" || item.category === category) &&
         (!saved || c.quantity(item.slug) > 0) &&
         (!affordable || c.canAdd(item.slug) > 0) &&
-        normalize(
-          `${item.name} ${item.shortDescription} ${item.eyebrow}`,
-        ).includes(normalize(query)),
+        matchesCatalogSearch(item, query),
     )
     .sort((a, b) =>
       sort === "low"
