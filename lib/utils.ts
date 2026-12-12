@@ -1,4 +1,26 @@
-import type { Locale } from "@/types";
+import type { Locale, LocalizedDreamItem } from "@/types";
+
+function normalizeSearch(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[\p{P}\p{S}]/gu, "")
+    .trim();
+}
+
+export function matchesCatalogSearch(
+  item: Pick<LocalizedDreamItem, "name" | "shortDescription" | "eyebrow">,
+  query: string,
+) {
+  const content = normalizeSearch(`${item.name} ${item.shortDescription} ${item.eyebrow}`);
+  const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
+  // Keep short terms together: "wi fi" must not match "with" and "final".
+  if (terms.some(term => term.length < 3)) {
+    return content.replace(/\s+/g, "").includes(terms.join(""));
+  }
+  return terms.every(term => content.includes(term));
+}
 
 export function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
