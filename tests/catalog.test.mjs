@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { categories, dreamItems, getLocalizedItems, getLocalizedCategories } from '../data/catalog.ts';
-import { formatUsd, getFortuneShare, formatPercent } from '../lib/utils.ts';
+import { formatUsd, getFortuneShare, formatPercent, matchesCatalogSearch } from '../lib/utils.ts';
 
 const originalSlugs = [
   'gulfstream-g650er', 'monaco', 'necker-island', 'chateau-de-chambord',
@@ -113,4 +113,41 @@ test('fortune proportions retain purchases that exceed the entire budget', () =>
 test("small purchases are never presented as spending zero percent", () => {
   assert.match(formatPercent(0.00000001, "en"), /^< /);
   assert.match(formatPercent(0.00000001, "pt-br"), /0,000001/);
+});
+
+function searchSlugs(query, locale = 'pt-br') {
+  return getLocalizedItems(locale).filter(item => matchesCatalogSearch(item, query)).map(item => item.slug).sort();
+}
+
+test('Wi-Fi products are found with common spacing and hyphen variants in every language', () => {
+  const expected = ['everest-wifi', 'pigeon-wifi-backpacks'];
+  for (const locale of ['en', 'pt-br', 'es']) {
+    for (const query of ['wifi', 'Wi-Fi', 'WI‑FI', 'wi fi']) {
+      assert.deepEqual(searchSlugs(query, locale), expected, `${locale}: ${query}`);
+    }
+  }
+});
+
+test('the dinosaur costumes can be found with spaces or hyphens', () => {
+  for (const locale of ['en', 'pt-br', 'es']) {
+    for (const query of ['t rex', 't-rex', 't‑rex']) {
+      assert.deepEqual(searchSlugs(query, locale), ['inflatable-dinosaur-army'], `${locale}: ${query}`);
+    }
+  }
+});
+
+test('search terms can be entered in a different order', () => {
+  assert.deepEqual(searchSlugs('ouro vaso'), ['gold-toilet']);
+  assert.deepEqual(searchSlugs('gold toilet', 'en'), ['gold-toilet']);
+});
+
+test('search still handles accents, capitalization and empty input', () => {
+  assert.deepEqual(searchSlugs('  CAFE  '), ['one-coffee']);
+  assert.deepEqual(searchSlugs('café'), ['one-coffee']);
+  assert.equal(searchSlugs('   ').length, 50);
+});
+
+test('every search term must match instead of returning unrelated items', () => {
+  assert.deepEqual(searchSlugs('wifi banana'), []);
+  assert.deepEqual(searchSlugs('produto-inexistente-123'), []);
 });
